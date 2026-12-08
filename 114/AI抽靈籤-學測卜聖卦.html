@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>國立臺南第一高級中學- AI抽靈籤 學測卜聖卦｜114學年度高級中等學校新興科技教育課程教案</title>
+<meta name="author" content="顏永進" />
+<link rel="stylesheet" type="text/css" href="../../css/muse.css" />
+<style>
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #999; padding: 4px 8px; vertical-align: top; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">國立臺南第一高級中學- AI抽靈籤 學測卜聖卦
+<br />
+<span class="subtitle">114學年度高級中等學校新興科技教育課程教案</span>
+</h1>
+<p>這是教案的網頁版，不含「實施成果」的照片與正文中的截圖。</p>
+
+<h2>一、設計理念</h2>
+<p>「科技始終來自惰性，動機始終來自利益。」</p>
+<p>在人工智慧高速發展的今日，人們渴望用更少的時間做出更好的判斷：自動化帶來效率，資料分析帶來依據，模型預測帶來決策的可能。AI
+因而成為當代不可逆的科技潮流。然而，真正重要的不只是「會用
+AI」，而是<strong>理解 AI
+為何能做出判斷、又為何有時會出錯</strong>。</p>
+<p>本課程以「<strong>AI
+如何理解世界？</strong>」為主軸，依照「<strong>資料 → 模型 → 評估 →
+修正</strong>」的問題解決流程，帶領學生從直覺預測出發，逐步進入可解釋的數學模型、可學習的機器學習方法，以及能處理影像與時間序列的深度學習應用，最終回到真實情境中完成專題實作與成果發表。</p>
+<p>課程架構採「<strong>多輪預測 × 驗證 ×
+反思</strong>」的設計，並以「<strong>學測成績預測（卜聖卦）</strong>」作為貫穿主線：</p>
+<ol type="1">
+<li><p>首先讓學生進行自我預測，建立直覺基準；接著引入統計與迴歸，使預測有可推導的依據；</p></li>
+<li><p>再透過監督式學習（迴歸、分類）建立可泛化的模型，並以非監督式學習理解資料結構與表示方式。</p></li>
+<li><p>中後段進一步延伸到深度學習，從感知器到
+CNN，並以梯度下降的數學意義連結「模型如何被訓練變好」；再加入
+YOLO（影像世界的理解方式）與 RNN/LSTM（時間序列的理解方式），讓學生看見
+AI 面對不同資料型態時的策略差異。</p></li>
+<li><p>在課程後段，學生將透過模型評估、超參數調整與比較，理解「準確度提升」背後的取捨與限制，並完成期末專題，將資料前處理、模型建構、優化與呈現整合為一個可展示的系統。</p></li>
+</ol>
+<p>期望藉由此課程設計，讓學生能從貼近自身的真實問題中，培養資料素養、模型思維與批判性判斷能力，並在反覆迭代的學習歷程中體驗「<strong>發現問題
+→ 建立假設 → 取得資料 → 建模驗證 → 修正策略</strong>」的循環，最終以 AI
+的觀點重新理解學習、理解決策，也理解科技的力量與侷限。</p>
+<h2>二、與新興科技課程（主題樹）定位和連結</h2>
+<p>本課程為新興科技之進階端課程，屬於八大主題「人工智慧與自動化技術」，為高二上「Python
+入門」的銜接課程。</p>
+<p>課程銜接上學期完成的基礎端課程，包括程式語言（Python）、人工智慧概論、資料運算與基本演算法概念，使學生具備操作
+AI 所需之基本能力。</p>
+<p>在此基礎上，本課程帶領學生進入資料科學實作（NumPy、Pandas、Matplotlib）與機器學習模型建構（分類、回歸、模型評估），使學生能從資料蒐集、資料清洗到模型預測建立完整而真實的
+AI
+問題解決流程。透過「學測相關資料分析與預測」之專題活動，學生將能體驗人工智慧在教育領域的實際應用價值，並在親身操作中理解
+AI 的可行性與侷限性。</p>
+<h2>三、教案概述</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 42%" />
+<col style="width: 8%" />
+<col style="width: 7%" />
+<col style="width: 2%" />
+<col style="width: 4%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p>教案名稱</p></th>
+<th colspan="2"><p>AI抽靈籤 學測卜聖卦</p>
+<p><strong>AI Prediction: Unveiling the Sacred Exam
+Outcome</strong></p></th>
+<th colspan="2" style="text-align: center;"><p>教案設計者</p></th>
+<th colspan="2" style="text-align: center;"><p>顏永進</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>新興科技</p>
+<p>教育主題</p></td>
+<td colspan="2"><p>人工智慧與自動化技術</p></td>
+<td colspan="2" style="text-align: center;"><p>次主題</p></td>
+<td colspan="2"><p>1-3 多模態學習</p>
+<p>1-4 機器學習、深度學習、強化學習</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課程類型</p></td>
+<td colspan="6"><p>□基礎端課程 ■進階端課程 □應用端課程</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實施對象</p></td>
+<td colspan="6"><p>■普通高中 □技術型高中，群科：__________________</p>
+<p>□綜合高中，學程：______________________</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>適用年級</p></td>
+<td><p>高二</p></td>
+<td colspan="4" style="text-align: center;"><p>教學節數</p></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實施模式</p></td>
+<td colspan="6"><p>□校訂必修課程，課程名稱：______________________</p>
+<p>■選修課程，課程名稱：AI抽靈籤 學測卜聖卦</p>
+<p>□彈性學習時間，課程名稱：______________________</p>
+<p>□其他：________________________________________</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課程架構圖</p></td>
+<td colspan="6"><p><img src="images/arch.png" alt="課程架構圖" style="max-width:100%" /></p></td>
+</tr>
+<tr>
+<td rowspan="14" style="text-align: center;"><p>教學綱要</p></td>
+<td colspan="6"><p>單元一：AI簡介（2節課） / 卜聖卦活動
+1：工人智慧版成績預測</p></td>
+</tr>
+<tr>
+<td
+colspan="6"><p>單元二：<strong>機器學習與資料預處理</strong>（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元三：監督式學習-迴歸（2節課）/ 卜聖卦活動 2：AI
+迴歸預測</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元四：監督式學習-分類（2節課） /卜聖卦活動
+3：分類式落點預測</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元五：非監督式學習（2節課）/卜聖卦活動
+4：學習輪廓分群</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元六：感知器、神經網路與深度學習（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元七：從神經網路到深度學習（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元八：卷積神經網路（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元九：深度學習背後的數學理論（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元十：時間序列預測（2節課）
+/<strong>卜聖卦活動5：時間序列模型的段考預測</strong></p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元十一：YOLO（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元十二：硬體實作（2節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元十三：生成式AI（4節課）</p></td>
+</tr>
+<tr>
+<td colspan="6"><p>單元十四：專題實作（8節課）</p></td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;"><p>融入之學習領域</p></td>
+<td colspan="6" style="text-align: center;"><p>學習重點</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習表現</p></td>
+<td colspan="5" style="text-align: center;"><p>學習內容</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>科技領域</p></td>
+<td><ol type="1">
+<li><p>運 a-V-2：能使用多元觀點評析資訊科技相關議題。</p></li>
+<li><p>運a-V-3：能樂於探索新興資訊科技。</p></li>
+<li><p>運 t-V-2：能以程式設計實現運算思維的解題方式。</p></li>
+<li><p>※運r-V-3 ：能以程式語言表達運算程序。</p></li>
+<li><p>運c-V-3：能整合適當的資訊科技與他人合作完成專題製作。</p></li>
+</ol></td>
+<td colspan="5"><ol type="1">
+<li><p>資 D-V-2：資料探索、資料清洗與基本分析概念。</p></li>
+<li><p>資 H-V-3：資訊科技對社會與生活之應用與影響。</p></li>
+<li><p>資 P-V-1：文字式程式設計概念與實作。</p></li>
+<li><p>資T-V-2：數位合作共創的概念與工具使用。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>數學領域</p></td>
+<td><ol type="1">
+<li><p>數1-V-1能夠了解所學習的數學概念、運算與關係。</p></li>
+<li><p>數1-V-3：能夠運用數學概念、程序或方法解決問題</p></li>
+<li><p>數2-V-1：能夠運用各式科技與工具，處理數學、日常生活或專業學科領域的問題（包含學習與應用）。</p></li>
+<li><p>數3-V-1：能夠在日常生活或是專業學科的實作中體驗到數學的價值。</p></li>
+</ol></td>
+<td colspan="5"><ol type="1">
+<li><p>數 D-11-1：線性規劃。</p></li>
+<li><p>數D-11-10：統計量分析。</p></li>
+<li><p>數R-11-5：函數的極限。</p></li>
+<li><p>數R-11-6多項式函數的導數與導函數。</p></li>
+<li><p>數R-11-7：微分公式。</p></li>
+<li><p>數R-11-8：微分的應用。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;"><p>融入之重大議題</p></td>
+<td colspan="6" style="text-align: center;"><p>議題實質內涵</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習主題</p></td>
+<td colspan="5" style="text-align: center;"><p>實質內涵</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td></td>
+<td colspan="5"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td style="text-align: center;"><p>目標內涵</p></td>
+<td colspan="2"
+style="text-align: center;"><p>對應之學習表現代碼</p></td>
+<td colspan="3"
+style="text-align: center;"><p>對應之學習內容或實質內涵代碼</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>一</p></td>
+<td><p>學生能理解並應用資料清理、正規化、統計分析作為 AI
+模型前處理。</p></td>
+<td colspan="2"><p>運 t-V-1</p>
+<p>※運 r-V-3</p>
+<p>數2-V-1</p>
+<p>數3-V-1</p></td>
+<td colspan="3" style="text-align: center;"><p>資 D-V-1</p>
+<p>資 D-V-2</p>
+<p>資P-V-1</p>
+<p>資P-V-2</p>
+<p>數D-11-10</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>二</p></td>
+<td><p>理解 AI 分類與迴歸模型原理</p></td>
+<td colspan="2"><p>運 t-V-1</p>
+<p>※運 r-V-3</p>
+<p>運 t-V-2</p>
+<p>數2-V-1</p>
+<p>數3-V-1</p></td>
+<td colspan="3" style="text-align: center;"><p>資 A-V-2</p>
+<p>資 H-V-3</p>
+<p>資P-V-1</p>
+<p>資 P-V-3</p>
+<p>數D-11-1</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>三</p></td>
+<td><p>實作多種 AI 模型（KNN、決策樹、NN、YOLO、LSTM）</p></td>
+<td colspan="2"><p>運 t-V-1</p>
+<p>※運 r-V-3</p>
+<p>運 t-V-2</p></td>
+<td colspan="3" style="text-align: center;"><p>資 A-V-2</p>
+<p>資P-V-1</p>
+<p>資 P-V-3</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>四</p></td>
+<td><p>模型優化、超參數調整與效能評估</p></td>
+<td colspan="2"><p>運 t-V-1</p>
+<p>運 t-V-3</p></td>
+<td colspan="3" style="text-align: center;"><p>P-V-1</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>五</p></td>
+<td><p>跨學科整合（數學 × AI：梯度下降、模型訓練）</p></td>
+<td colspan="2"><p>數1-V-1</p>
+<p>數1-V-3</p>
+<p>數2-V-1</p>
+<p>數3-V-1</p></td>
+<td colspan="3" style="text-align: center;"><p>數D-11-1</p>
+<p>數D-11-10</p>
+<p>數R-11-5</p>
+<p>數R-11-6</p>
+<p>數R-11-7</p>
+<p>數R-11-8</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>六</p></td>
+<td><p>專題實作、協作與成果發表</p></td>
+<td colspan="2"><p>運 c-V-1</p>
+<p>運 c-V-2</p>
+<p>運 c-V-3</p>
+<p>運 p-V-1</p></td>
+<td colspan="3" style="text-align: center;"><p>資 T-V-1</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>先備知識</p></td>
+<td colspan="6" style="text-align: left;"><p>上學期課程《Python
+入門：通往 AI 的第一步》</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學設備</p></td>
+<td colspan="6"><p>Mac Mini</p>
+<p>教學廣播系統</p>
+<p>投影機</p>
+<p>觸控式大螢幕</p></td>
+</tr>
+</tbody>
+</table>
+<h2>四、評量方式</h2>
+<ol>
+<li><p>各學習目標之具體評量方式</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p>學習目標項次</p></th>
+<th style="text-align: center;"><p>具體評量方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>資料預處理與統計分析技能</p></td>
+<td><p>課堂資料清理操作（含缺失值處理、標準化）</p>
+<p>線上作業：資料探索與統計分析任務</p>
+<p>小型實作任務：段考資料前處理練習</p></td>
+</tr>
+<tr>
+<td><p><strong>理解 AI 分類與迴歸模型之運作原理</strong></p></td>
+<td><p>課堂練習：分類與迴歸概念判斷題、模型流程圖說明</p>
+<p>線上作業：分類／迴歸模型比較報告</p>
+<p>模型原理短答題</p></td>
+</tr>
+<tr>
+<td><p>能實作多種 AI 模型（KNN、決策樹、NN、YOLO、LSTM）</p></td>
+<td><p>課堂模型實作（KNN、決策樹、NN、LSTM）</p>
+<p>程式上機測驗：模型訓練與預測</p>
+<p>線上作業：提交可執行程式與結果截圖</p></td>
+</tr>
+<tr>
+<td><p>具備模型優化與評估能力（超參數調整、比較、視覺化）</p></td>
+<td><p>課堂練習：模型效能比較、圖表解讀</p>
+<p>線上作業：模型超參數調整報告</p>
+<p>模型優化小競賽（最佳準確率）</p></td>
+</tr>
+<tr>
+<td><p>能整合數學與 AI 之跨域知識（如梯度下降）</p></td>
+<td><p>課堂練習：梯度下降示意圖、Loss 計算</p>
+<p>線上作業：以程式復刻梯度更新流程（可簡化版）</p>
+<p>深度學習小測驗</p></td>
+</tr>
+<tr>
+<td><p>完成期末專題</p></td>
+<td><p>專案評量規準</p></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><p><strong>卜聖卦活動評量標準</strong></p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p>學習評量</p></th>
+<th><ol type="1">
+<li><p><strong>卜聖卦活動1：自我預測
+(本活動不以「猜中與否」作為主要評分標準。)</strong></p></li>
+</ol>
+<ul>
+<li><p><strong>預測依據的合理性（60%）</strong></p>
+<ul>
+<li><p>是否能清楚列出預測段考成績時的依據（如過去成績趨勢、學習投入程度、讀書策略、心理狀態等）。</p></li>
+<li><p>是否能說明「為什麼這些因素會影響結果」，而非僅直覺猜測。</p></li>
+</ul></li>
+<li><p><strong>預測結果反思（40%）</strong></p>
+<ul>
+<li><p>能否在實際成績公布後，回顧預測與結果的落差。</p></li>
+<li><p>能否指出預測失準的可能原因（資訊不足、主觀偏誤、忽略變因等）。</p></li>
+</ul></li>
+</ul>
+<ol start="2" type="1">
+<li><p><strong>卜聖卦活動2：AI
+迴歸模型預測（連續數值預測）</strong></p></li>
+</ol>
+<ul>
+<li><p>理解 AI
+如何在「已有標準答案」的情況下，從資料中學習數值關係。</p></li>
+<li><p><strong>模型實作與流程完整性（40%）</strong></p>
+<ul>
+<li><p>是否能完成資料前處理、資料分割、模型訓練與預測流程。</p></li>
+<li><p>是否能正確使用既有工具建立迴歸模型。</p></li>
+</ul></li>
+<li><p><strong>預測結果解讀能力（40%）</strong></p>
+<ul>
+<li><p>能否比較模型預測結果與實際成績，並解讀誤差大小與可能原因。</p></li>
+<li><p>是否理解模型「在什麼情況下預測較可靠」。</p></li>
+</ul></li>
+<li><p><strong>模型調整與反思（20%）</strong></p>
+<ul>
+<li><p>是否嘗試調整參數或特徵，並說明調整動機。</p></li>
+<li><p>能否指出模型限制，而非僅追求準確度。</p></li>
+</ul></li>
+</ul>
+<ol start="3" type="1">
+<li><p><strong>卜聖卦活動3：分類式落點預測（學測級分／落點）</strong></p></li>
+</ol>
+<ul>
+<li><p>理解 AI
+如何將連續表現轉化為「類別判斷」，以及分類邊界的意義。</p></li>
+<li><p><strong>分類模型實作能力（40%）</strong></p>
+<ul>
+<li><p>是否能正確實作分類模型（如最短距離分類器、KNN）。</p></li>
+<li><p>是否理解輸入特徵與分類結果之關聯。</p></li>
+</ul></li>
+<li><p><strong>分類結果解釋能力（40%）</strong></p>
+<ul>
+<li><p>能否說明模型為何將資料判定為某一級分或落點。</p></li>
+<li><p>能否比較不同模型或參數設定下的分類差異。</p></li>
+</ul></li>
+<li><p><strong>模型假設與限制反思（20%）</strong></p>
+<ul>
+<li><p>能否指出分類結果可能受資料分佈、特徵選擇影響。</p></li>
+<li><p>是否理解「分類不是命運，而是機率判斷」。</p></li>
+</ul></li>
+</ul>
+<ol start="4" type="1">
+<li><p><strong>卜聖卦活動4：學習輪廓分群（非監督式學習）</strong></p></li>
+</ol>
+<ul>
+<li><p>理解在「沒有標準答案」的情況下，AI
+如何從資料中找出結構。</p></li>
+<li><p><strong>分群模型實作與應用（40%）</strong></p>
+<ul>
+<li><p>是否能正確實作非監督式分群模型。</p></li>
+<li><p>是否能將模型應用於學生學習樣態或成績結構分析。</p></li>
+</ul></li>
+<li><p><strong>分群結果解釋能力（40%）</strong></p>
+<ul>
+<li><p>能否說明每一群的特徵與差異。</p></li>
+<li><p>是否能避免將分群結果解讀為「好壞標籤」。</p></li>
+</ul></li>
+<li><p><strong>教育意涵反思（20%）</strong></p>
+<ul>
+<li><p>能否說明此分群結果對學習策略或教學調整的可能意義。</p></li>
+</ul></li>
+</ul>
+<ol start="5" type="1">
+<li><p><strong>卜聖卦活動5：時間序列模型預測（段考趨勢預測）</strong></p></li>
+</ol>
+<ul>
+<li><p>理解「過去如何影響未來」，以及時間序列預測的本質限制。</p></li>
+<li><p><strong>時間序列模型實作與流程（40%）</strong></p>
+<ul>
+<li><p>是否能正確處理時間序列資料（順序、切片、訓練／測試）。</p></li>
+<li><p>是否能建立並執行 RNN（或教師提供之模型架構）。</p></li>
+</ul></li>
+<li><p><strong>預測結果解讀與比較（40%）</strong></p>
+<ul>
+<li><p>能否比較模型預測與實際結果，並說明誤差可能來源。</p></li>
+<li><p>是否理解誤差累積與不確定性問題。</p></li>
+</ul></li>
+<li><p><strong>時間序列觀念理解（20%）</strong></p>
+<ul>
+<li><p>能否說明時間序列與一般預測的差異。</p></li>
+<li><p>是否理解「模型記憶」對預測的影響。</p></li>
+</ul></li>
+</ul>
+<ol start="6" type="1">
+<li><p><strong>期末專題實作與發表</strong></p></li>
+</ol>
+<ul>
+<li><p>專題模型構建與應用
+(40%)：學生能否成功完成專題模型的構建，並應用所學技術進行有效的預測。專題應涵蓋數據預處理、模型實作、參數調整和結果分析等部分。</p></li>
+<li><p>專題創新性
+(30%)：專題中有無創新性的應用，學生是否嘗試探索新技術或新的應用場景，並結合不同技術（如YOLO、LSTM等）進行預測。</p></li>
+<li><p>專題報告與成果展示
+(30%)：學生的專題報告是否結構清晰、表達充分，並在成果展示中能有效解釋專題內容與核心技術。</p></li>
+</ul></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td><ol start="7" type="1">
+<li></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><p>專案評量規準</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 6%" />
+<col style="width: 18%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p><strong>評量項目</strong></p></th>
+<th style="text-align: center;"><p><strong>權重</strong></p></th>
+<th style="text-align: center;"><p><strong>優 (10–8)</strong></p></th>
+<th style="text-align: center;"><p><strong>佳 (7–6)</strong></p></th>
+<th style="text-align: center;"><p><strong>可 (5–3)</strong></p></th>
+<th style="text-align: center;"><p><strong>待改進
+(2–1)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><strong>1. 專題動機與實用性</strong></p>
+<p>主題是否有應用價值，動機是否清楚</p></td>
+<td style="text-align: center;"><p>15%</p></td>
+<td><p>解決實際需求，應用場景具說服力</p></td>
+<td><p>應用方向明確，針對特定問題</p></td>
+<td><p>僅具個人化需求，應用場景模糊</p></td>
+<td><p>動機薄弱，缺乏應用價值</p></td>
+</tr>
+<tr>
+<td><p><strong>2. 系統複雜度與投入程度</strong></p>
+<p>完成系統所需時間與技術挑戰程度</p></td>
+<td style="text-align: center;"><p>20%</p></td>
+<td><p>系統規模大，功能多元，顯見大量心力</p></td>
+<td><p>系統設計具層次，推估有中等投入</p></td>
+<td><p>系統簡單，推估花費時間不多</p></td>
+<td><p>功能陽春，明顯只做基本要求</p></td>
+</tr>
+<tr>
+<td><p><strong>3. 程式撰寫與註解品質</strong></p>
+<p>程式碼結構與可讀性、註解是否完善</p></td>
+<td style="text-align: center;"><p>15%</p></td>
+<td><p>結構清楚，註解完整，易於理解維護</p></td>
+<td><p>程式大致清楚，關鍵處有說明</p></td>
+<td><p>結構雜亂，註解不足</p></td>
+<td><p>幾無註解，程式難以理解</p></td>
+</tr>
+<tr>
+<td><p><strong>4. 簡報內容與設計</strong></p>
+<p>簡報結構是否清楚，設計是否得體</p></td>
+<td style="text-align: center;"><p>15%</p></td>
+<td><p>內容清楚完整，排版美觀具吸引力</p></td>
+<td><p>結構完整，內容清楚</p></td>
+<td><p>條列雜亂，視覺設計簡略</p></td>
+<td><p>簡報敘述缺乏邏輯，缺乏設計感</p></td>
+</tr>
+<tr>
+<td><p><strong>5. 影片說明與系統</strong></p>
+<p>Demo影片是否清楚呈現系統與重點說明</p></td>
+<td style="text-align: center;"><p>20%</p></td>
+<td><p>說明流暢自然，Demo操作精彩流暢</p></td>
+<td><p>說明清楚，Demo具體有效</p></td>
+<td><p>講解略混亂，Demo略跳脫主題</p></td>
+<td><p>講解不清或缺乏準備，Demo混亂</p></td>
+</tr>
+<tr>
+<td><p><strong>6. 同儕互評品質</strong></p>
+<p>是否合理評分他組，分數與他人一致性</p></td>
+<td style="text-align: center;"><p>15%</p></td>
+<td><p>90-100</p></td>
+<td><p>80-89</p></td>
+<td><p>70-79</p></td>
+<td><p>70以下</p></td>
+</tr>
+</tbody>
+</table>
+<h2>五、教學活動設計</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 6%" />
+<col style="width: 24%" />
+<col style="width: 7%" />
+<col style="width: 19%" />
+<col style="width: 3%" />
+<col style="width: 10%" />
+<col style="width: 3%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="2" rowspan="2"
+style="text-align: center;"><p>科目名稱</p></th>
+<th colspan="4" style="text-align: center;"><p>中文: AI抽靈籤
+學測卜聖卦</p></th>
+<th colspan="2" rowspan="2"
+style="text-align: center;"><p>授課教師</p></th>
+<th rowspan="2" style="text-align: center;"><p>顏永進</p></th>
+</tr>
+<tr>
+<th colspan="4" style="text-align: center;"><p>英文: <strong>AI
+Prediction: Unveiling the Sacred Exam Outcome</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" style="text-align: center;"><p>開課年段</p>
+<p>(單選)</p></td>
+<td colspan="3" style="text-align: center;"><p>□高一上 □高一下 □高二上
+■高二下</p></td>
+<td colspan="2" style="text-align: center;"><p>預定修課</p>
+<p>人數上限</p></td>
+<td colspan="2"><p>■ 25人 □36人</p>
+<p>□其他（ 人）</p></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>課程屬性</p>
+<p>(單選)</p></td>
+<td colspan="7" style="text-align: center;"><p>□專題探究
+■跨領域/科目專題 □跨領域/科目統整 □實作(實驗)<br />
+□探索體驗 □第二外語 □本土語文 □全民國防教育 □職涯試探<br />
+□通識性課程 □大學預修課程 □特殊需求 □其他</p></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>師資來源</p></td>
+<td colspan="7" style="text-align: center;"><p>□校內單科 ■校內跨科協同
+□跨校協同 □外聘(大學) ■外聘(其他)</p></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>核心素養</p>
+<p>(可複選)</p>
+<p>□自主行動</p>
+<p>□溝通互動</p>
+<p>□社會參與</p></td>
+<td colspan="7" style="text-align: left;"><p>□A1身心素質與自我精進■
+A2系統思考與解決問題 □A3規劃執行與創新應變</p>
+<p>□B1符號運用與溝通表達■ B2科技資訊與媒體素養 □B3藝術涵養與美感素養</p>
+<p>□C1道德實踐與公民意識■C2人際關係與團隊合作
+□C3多元文化與國際理解</p></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>學生圖像</p>
+<p>(可複選)</p></td>
+<td colspan="7" style="text-align: left;"><p>■團隊合作 □溝通協調
+□尊重包容 □熱愛學習 □創新能力■解決問題 □獨立思考■自主學習 □承擔風險
+□規劃執行 □國際互動 □鄉土關懷</p></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>跨域素養</p>
+<p>(請條列)</p></td>
+<td colspan="7" style="text-align: center;"><ol type="1">
+<li><p>數1-V-1能夠了解所學習的數學概念、運算與關係。</p></li>
+<li><p>數1-V-3：能夠運用數學概念、程序或方法解決問題</p></li>
+<li><p>數2-V-1：能夠運用各式科技與工具，處理數學、日常生活或專業學科領域的問題（包含學習與應用）。</p></li>
+<li><p>數3-V-1：能夠在日常生活或是專業學科的實作中體驗到數學的價值。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: center;"><p>學習目標</p>
+<p>(請條列)</p></td>
+<td colspan="7" style="text-align: center;"><ol type="1">
+<li><p>資料預處理與統計分析技能：學生能理解並應用資料清理、正規化及基本統計分析方法，為後續AI模型訓練做好準備。</p></li>
+<li><p>AI模型的運作原理：學生理解分類與迴歸模型的原理，並能將這些技術應用於預測段考成績與學測級分。</p></li>
+<li><p>實作AI模型：學生能實作包括KNN、決策樹、感知器、神經網絡、YOLO、LSTM、RNN等多種AI模型，並應用這些模型進行實際預測。</p></li>
+<li><p>優化與評估模型：學生學會如何通過超參數調整來優化模型效能，並能評估不同模型的預測準確度，找出最佳解法。</p></li>
+<li><p>跨學科知識整合：學生能結合數學知識（如梯度下降法）與AI技術，深入理解AI模型的數學基礎。</p></li>
+<li><p>專題實作與發表：學生在期末專題中應用所學知識進行實作，並能展示專題成果，提升協作與表達能力。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td colspan="9"
+style="text-align: center;"><p><strong>教學大綱</strong></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>週次</p></td>
+<td colspan="3" style="text-align: center;"><p>單元/主題</p></td>
+<td colspan="5" style="text-align: center;"><p>內容綱要</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>1</p></td>
+<td colspan="2" style="text-align: center;"><p>AI簡介</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>課程架構說明；AI 解題流程（資料→模型→預測）；</p></li>
+<li><p>分類 vs 迴歸差異；資料品質的重要性；</p></li>
+<li><p>卜聖卦活動1：人類直覺版段考預測與依據說明</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>2</p></td>
+<td colspan="2"
+style="text-align: center;"><p><strong>機器學習與資料預處理</strong></p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>缺失值處理、錯誤修正、標準化與正規化；</p></li>
+<li><p>實作歷屆成績資料清理，建立可用資料集</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>3</p></td>
+<td colspan="2"
+style="text-align: center;"><p>監督式學習－迴歸模型</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>以 AI 迴歸模型進行成績預測；</p></li>
+<li><p>模型訓練、預測與誤差解讀；</p></li>
+<li><p>卜聖卦活動3：AI 迴歸預測與前兩輪比較</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>4</p></td>
+<td colspan="2"
+style="text-align: center;"><p>監督式學習－分類模型</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>分類任務概念；KNN 與決策樹原理；</p></li>
+<li><p>以分類模型進行學測級分／落點預測</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>5</p></td>
+<td colspan="2"
+style="text-align: center;"><p>非監督式學習與分群</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>非監督式學習概念；</p></li>
+<li><p>K-Means 分群；影像壓縮與學習輪廓分</p></li>
+<li><p>卜聖卦活動 4：學習輪廓分群</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>6</p></td>
+<td colspan="2"
+style="text-align: center;"><p>感知器與神經網路基礎</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>感知器概念；Activation
+Function；以邏輯閘理解神經網路可學習性</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>7</p></td>
+<td colspan="2" style="text-align: center;"><p>深度學習入門實作</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>多層神經網路；訓練流程與指標解讀；神經網路模型競賽：段考成績預測</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>8</p></td>
+<td colspan="2"
+style="text-align: center;"><p>卷積神經網路（CNN）</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>CNN 設計動機；卷積與池化概念；影像分類實作；討論 CNN
+是否適合成績預測</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>9</p></td>
+<td colspan="2"
+style="text-align: center;"><p>深度學習的數學基礎</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>微分、導數與極值；</p></li>
+<li><p>梯度下降的直覺理解；連結模型訓練過程</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>10</p></td>
+<td colspan="2" style="text-align: center;"><p>時間序列</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>RNN / LSTM 時間序列預測；</p></li>
+<li><p>卜聖卦活動5：時間序列段考預測；</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>11</p></td>
+<td colspan="2"
+style="text-align: center;"><p>YOLO：即時物件偵測</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>YOLO 架構與應用；</p></li>
+<li><p>現成模型推論；</p></li>
+<li><p>自訂資料集與訓練；</p></li>
+<li><p>影像辨識應用實作</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>12</p></td>
+<td colspan="2" style="text-align: center;"><p>硬體實作</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>智慧夜燈硬體組裝與自動化控制</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>13</p></td>
+<td colspan="2" style="text-align: center;"><p>生成式 AI</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>生成式 AI 與預測式 AI 差異；</p></li>
+<li><p>ELIZA 與語言模型；</p></li>
+<li><p>Token / Embedding / Transformer；</p></li>
+<li><p>VAE、Diffusion、GAN；</p></li>
+<li><p>Stable Diffusion 多模態生成實作</p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>14</p></td>
+<td colspan="2"
+style="text-align: center;"><p>期末專題實作/成發</p></td>
+<td colspan="6" style="text-align: center;"><ul>
+<li><p>期末專題實作</p></li>
+<li><p>期末專題成果成發</p></li>
+</ul></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 60%" />
+<col style="width: 13%" />
+<col style="width: 0%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="5"
+style="text-align: center;"><p>單元一：<strong>Introduction to
+AI</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td><p>本單元為本學期課程之導入，介紹整體課程架構與學習目標，並引導學生認識人工智慧的基本概念、運作流程與主要類型。透過生活化案例與互動體驗（如
+ELIZA），協助學生建立對 AI
+的直覺理解，並初步區分分類與迴歸等不同預測任務。<br />
+同時，透過「卜聖卦活動
+1」讓學生先以人類直覺預測自身段考成績，作為後續資料處理與模型學習的對照基準，引導學生思考資料品質與預測準確度之間的關係。</p></td>
+<td colspan="2"><p>時間</p></td>
+<td><p>共 <u>2</u> 節， <u>100</u> 分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="4"><ol type="1">
+<li><p>瞭解AI基本概念與發展趨勢。</p></li>
+<li><p>了解AI應用於各產業的狀況。</p></li>
+<li><p>了解巨量資料的概念。</p></li>
+<li><p>「理解資料品質影響預測」</p></li>
+<li><p>「能說明為何需要資料前處理」</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td colspan="2" style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機（10分鐘）</p></td>
+<td><ul>
+<li><p>教師播放電影「模仿遊戲（The Imitation Game）」片段。</p></li>
+<li><p>教師詢問學生，是否聽過該片主角?是否了解為何以此為片名?</p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>人工智慧想法的起源（10分鐘）</p></td>
+<td><ul>
+<li><p>教師簡介圖靈個人生平、圖靈所提出的人工智慧想法，以及圖靈對後世之影響。</p></li>
+<li><p>理解現階段人工智慧發展的趨勢與極限。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>聊天機器人（十分鐘）</p></td>
+<td><ul>
+<li><p>和AI聊聊天</p></li>
+<li><p>介紹三種不同階段的聊天機器人: ELIZA, ALICE, Mitsuku</p></li>
+<li><p>ELIZA: <a
+href="https://web.njit.edu/~ronkowit/eliza.html">https://web.njit.edu/~ronkowit/eliza.html</a></p></li>
+<li><p>ALICE: <a
+href="http://www.mfellmann.net/content/alice.html">http://www.mfellmann.net/content/alice.html</a></p></li>
+<li><p>Mitsuku: <a
+href="https://chat.kuki.ai/">https://chat.kuki.ai/</a></p></li>
+<li><p>由學生實際操作，從中感受不同階段的人工智慧表現。</p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2"><p>透過實際對話，體驗不同階段的AI進展</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>什麼是人工智慧（20 分鐘）</p></td>
+<td><ul>
+<li><p>介紹人工智慧的定義與基本運作流程（資料 → 模型 → 預測）。</p></li>
+<li><p>說明 AI 與傳統程式設計的差異。</p></li>
+<li><p>簡介人工智慧在生活與產業中的實際應用案例。</p></li>
+<li><p>教師詢問學生，曾接觸過哪些應用人工智慧的技術？以及對此的感想（舉手作答）</p></li>
+<li><p>小組討論回答：「<a
+href="https://moodle.tnfsh.tn.edu.tw/mod/url/view.php?id=2615">生活中最具特色的人工智慧</a>」，上傳至合作共創平台<a
+href="https://padlet.com/">padlet</a>教學平台。</p></li>
+</ul>
+</td>
+<td><p>小組貼文被按讚數</p>
+<p>小組回答內容</p></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>人工智慧的類型（20分鐘）</p></td>
+<td><ul>
+<li><p>教師講述人工智慧的幾種不同類型。</p></li>
+</ul>
+<ol type="1">
+<li><p>監督式</p></li>
+<li><p>非監督式</p></li>
+<li><p>半監督式</p></li>
+<li><p>增強式</p></li>
+<li><p>生成式</p></li>
+</ol>
+</td>
+<td></td>
+<td colspan="2"><p>參考教材: <a
+href="https://letranger.github.io/AI"><u>https://letranger.github.io/AI</u></a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>人工智慧與遊戲（10分鐘）</p></td>
+<td><ul>
+<li><p>教師播放影片「讓人工智慧玩捉迷藏，最後居然發展出連人類都想不到的策略!?」，引導學生認識人工智慧的能力及限制。</p></li>
+<li><p>影片: <a
+href="https://www.youtube.com/watch?v=Z6fjTZAtziQ">https://www.youtube.com/watch?v=Z6fjTZAtziQ</a></p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>人工智慧的能力與限制（10分鐘）</p></td>
+<td><ul>
+<li><p>說明監督式學習與非監督式學習的概念。</p></li>
+<li><p>聚焦介紹「迴歸」與「分類」兩種預測任務。</p></li>
+<li><p>段考成績預測 → 迴歸</p></li>
+<li><p>學測級分／落點預測 → 分類</p></li>
+<li><p>強調不同問題需要不同模型與資料形式。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>卜聖卦活動
+1：工人智慧版成績預測（10分鐘）</p></td>
+<td><ul>
+<li><p>預測自己本學期(2下)第一次段考的各科成績，並讓學生列出自己做出預測的依據</p></li>
+</ul>
+</td>
+<td><p><strong>卜聖卦活動評量標準</strong></p></td>
+<td colspan="2"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 60%" />
+<col style="width: 13%" />
+<col style="width: 0%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="5"
+style="text-align: center;"><p>單元二：<strong>機器學習與資料預處理</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td><p>本單元聚焦於機器學習解決問題的基本流程，協助學生理解人工智慧並非直接產生答案，而是透過資料蒐集、資料預處理、模型學習與結果評估逐步完成任務。<br />
+課程重點放在資料在機器學習中的角色，並透過實際操作，讓學生學會資料清理、標準化與資料集分割等基本資料預處理方法，為後續監督式與非監督式學習單元建立正確且必要的基礎。</p></td>
+<td colspan="2"><p>時間</p></td>
+<td><p>共 <u>2</u> 節， <u>100</u> 分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="4"><ol type="1">
+<li><p><strong>理解機器學習解決問題的基本流程。</strong></p></li>
+<li><p><strong>說明資料品質對機器學習結果的影響。</strong></p></li>
+<li><p><strong>認識常見資料問題（缺失值、錯誤值、尺度差異）。</strong></p></li>
+<li><p><strong>能實作資料清理與資料標準化。</strong></p></li>
+<li><p><strong>理解資料集分割在避免過度擬合中的角色。</strong></p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td colspan="2" style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>ML 與傳統程式差異（5 分）</p></td>
+<td><ul>
+<li><p>教師透過流程圖比較「傳統程式設計」與「機器學習」的差異，說明傳統程式是由人類撰寫規則，而機器學習則是透過資料讓電腦自行學習規則。</p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>機器學習基本流程（15 分）</p></td>
+<td><ul>
+<li><p>教師說明機器學習解決問題的基本流程，包含資料蒐集、資料預處理、模型訓練與結果評估，並以成績預測作為例子，逐步對應每一個流程階段的實際意義，強調資料是整個流程的起點。</p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料型態與特徵（10 分）</p></td>
+<td><ul>
+<li><p>說明特徵、特徵向量與資料型態</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料預處理（10分鐘）</p></td>
+<td><ul>
+<li><p>教師介紹資料預處理（Data
+Cleaning）的概念，及其對機器學習之重要性。</p></li>
+<li><p>引導學生瞭解資料評估的五個指標。</p></li>
+<li><p>介紹數據整理步驟。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料清理概念說明（5 分）</p></td>
+<td><ul>
+<li><p>師說明資料清理（Data
+Cleaning）的目的與常見處理方式，包含缺失值刪除或補值、錯誤資料修正與異常值處理，並說明不同處理方式可能對資料結果造成的影響。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"><p>參考教材:<a
+href="https://letranger.github.io/AI/20221023130936-%E8%B3%87%E6%96%99%E9%A0%90%E8%99%95%E7%90%86.html"><u>https://letranger.github.io/AI/20221023130936-資料預處理.html</u></a></p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>[個人作業]資料預處理及資料的特徵挑選（15分鐘）</p></td>
+<td><ul>
+<li><p>教師示範波士頓房價的資料讀取，展示簡單的資料預處理與分析方式。</p></li>
+<li><p>請學生自行挑選出「最適合拿來預測房價」的前五項特徵，並列出相關係數。</p></li>
+<li><p>將作業以PDF上傳至<a
+href="https://moodle.tnfsh.tn.edu.tw/mod/assign/view.php?id=2628"><u>教學平台</u></a>。</p></li>
+</ul>
+<p>===[個人作業3/HOME]/波士頓房價分析===</p>
+<p><a
+href="https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html"><u>波士頓房價分析</u></a>是除了<a
+href="https://www.tensorflow.org/datasets/catalog/mnist?hl=zh-tw"><u>手寫辨識</u></a>之外另一個
+<strong>Hello world</strong>等級的<strong>AI</strong>練習範例</p>
+<ul>
+<li><p><a
+href="https://colab.research.google.com/drive/1Y_4tk0eEREyxoetfTKlueZChvvpRSzKx?usp=sharing"><u>這裡是一段下載房價資料集的python程式</u></a>，請自行研究後</p>
+<ul>
+<li></li>
+</ul></li>
+</ul>
+<ol type="1">
+<li><p>列出你覺得最適合拿來預測房價的前五項特徵值
+(列出相關係數)</p></li>
+<li><p>圖示這五項特徵值與房價的關係</p></li>
+<li><p>如果你無法以python完成上述作業，也可以考慮<a
+href="https://moodle.tnfsh.tn.edu.tw/pluginfile.php/66789/mod_assign/intro/housing.csv"><u>按這裡下載csv檔</u></a>，然用MS
+Excel或是Google試算表來實作</p></li>
+</ol></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td colspan="2"
+style="text-align: left;"><p>可將房價資料預先進行編修，以營造必須進行資料預處理的需求。</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料標準化（10分鐘）</p></td>
+<td><ul>
+<li><p>教師簡介必須進行資料標準化的原因，以及幾種常見的資料標準化方式。</p>
+<ol type="1">
+<li><p>常態化(Normalization)</p></li>
+<li><p>標準化(Standardization)</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td colspan="2"><p>參考教材: <a
+href="https://letranger.github.io/AI"><u>https://letranger.github.io/AI</u></a></p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>實作二：標準化與距離計算（10分）</p></td>
+<td><ul>
+<li><p>學生將清理後的資料進行標準化，並計算資料之間的距離（如歐幾裡得距離），比較標準化前後距離結果的差異，並討論是否更符合直覺上的相似度判斷。</p></li>
+</ul></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料集分割（10分鐘）</p></td>
+<td
+style="text-align: left;"><p>教師講述必須進行資料分割的原因(overfitting)，以及一般進行資料分割的處理方法。</p>
+<ul>
+<li><p>訓練集（training):
+舉例來說就是上課學習。主要用在訓練階段，用於模型擬合，直接參與了模型參數調整的過程。</p></li>
+<li><p>驗證集（validation）:
+舉例來說就是模擬考，你會根據模擬考的成績繼續學習、或調整學習方式重新學習。在訓練過程中，用於評估模型的初步能力與超參數調整的依據。不過驗證集是非必需的，不像訓練集和測試集。如果不需要調整超參數，就可以不使用驗證集。</p></li>
+<li><p>測試集（test）就像是學測，用來評估你最終的學習結果。用來評估模型最終的泛化能力。為了能評估模型真正的能力，測試集不應該為參數調整、選擇特徵等依據。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"><p>參考教材:<a
+href="https://letranger.github.io/AI/20221023130936-%E8%B3%87%E6%96%99%E9%A0%90%E8%99%95%E7%90%86.html"><u>https://letranger.github.io/AI/20221023130936-資料預處理.html</u></a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課後作業</p></td>
+<td><ul>
+<li><p>教師於平台發佈發佈資料預處理課後作業。</p></li>
+<li><p>作業內容:</p>
+<ul>
+<li><p>題目:
+南一中網路書店即將開張，為了處理龐大的書單資料，資訊科教師們很無恥的把書籍資料登錄工作當成作業分派給一年級的修課學生，所謂團結力量大，一份不太可靠的書目資料就這麼完成了...</p></li>
+<li><p>這份書目資料共計271,350筆，每筆資料有以下9個欄位</p>
+<ol type="1">
+<li><p>’ISBN’</p></li>
+<li><p>’Book-Title’</p></li>
+<li><p>’Book-Author’</p></li>
+<li><p>’Year-Of-Publication’</p></li>
+<li><p>’Publisher’</p></li>
+<li><p>’Image-URL-S’</p></li>
+<li><p>’Image-URL-M’</p></li>
+<li><p>’Image-URL-L’</p></li>
+<li><p>’Book-Price’</p></li>
+</ol></li>
+<li><p>然而，大概是因為作者群都是被迫做白工的關係，這份資料有不少缺失值與錯誤資料，錯誤的類型大概有以下幾類：</p></li>
+</ul>
+<ol type="1">
+<li><p>缺失: 就是該欄位完全沒有值</p></li>
+<li><p>價格錯誤: 書價為0，或是書價超過20000元</p></li>
+<li><p>出版年代錯誤: 年代為0或是超過2024</p></li>
+</ol>
+<ul>
+<li><p>要求: 請你完成下列任務</p>
+<ol type="1">
+<li><p>除所有有缺失值的記錄(只要有一欄有缺失值、該筆資料就整筆刪去)</p></li>
+<li><p>改變錯誤日期，超過2024的都改為2024</p></li>
+<li><p>改變錯誤日期，日期為0的都改為1900</p></li>
+<li><p>改變錯誤書價，超過2000的都改為1000</p></li>
+<li><p>改變錯誤書價，書價為0者改為100</p></li>
+</ol></li>
+<li><p>輸出:</p>
+<ol type="1">
+<li><p>列出原始資料筆數</p></li>
+<li><p>列出修正(刪除缺失值)後的資料筆數</p></li>
+<li><p>列出2000年出版的書籍數量</p></li>
+<li><p>列出作者中有Bruce的書籍數量</p></li>
+<li><p>列出 800&lt;=書價&lt;=1000 的書籍數量</p></li>
+<li><p>列出平均書價</p></li>
+</ol></li>
+</ul></li>
+</ul></td>
+<td><p>輸出結果正確性</p></td>
+<td colspan="2"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 60%" />
+<col style="width: 11%" />
+<col style="width: 1%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="5"
+style="text-align: center;"><p>單元三：監督式學習-迴歸</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td><p>本單元承接前一單元完成的資料預處理與資料集分割成果，正式引導學生進入「監督式學習」的實作階段。透過迴歸任務，讓學生理解當資料具備明確標準答案時，機器學習如何從資料中學習數值之間的關係，並產生預測結果。<br />
+課程不著重演算法或數學推導，而是聚焦於<strong>模型使用流程、預測結果的意義，以及模型預測與人類直覺之間的差異</strong>，完成課程中第一次真正由
+AI 進行的成績預測。</p></td>
+<td colspan="2"><p>時間</p></td>
+<td><p>共 <u>2</u>節， <u>100</u> 分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="4"><ol type="1">
+<li><p>理解監督式學習的概念與其資料特性。</p></li>
+<li><p>認識迴歸模型用於「連續數值預測」的應用情境。</p></li>
+<li><p>能使用已完成資料預處理與分割的資料進行模型訓練。</p></li>
+<li><p>能進行模型預測並解讀預測結果。</p></li>
+<li><p>能比較 AI 模型預測與人類直覺預測的差異，並說明可能原因。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td colspan="2" style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機（5 分）</p></td>
+<td><ul>
+<li><p>教師引導學生回顧「卜聖卦活動
+1」的人類直覺預測，以及單元二完成的資料準備流程，</p></li>
+<li><p>提問：「當資料與答案都準備好後，AI 可以開始做什麼？」</p></li>
+</ul></td>
+<td></td>
+<td colspan="2" style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>監督式學習概念介紹（10分鐘）</p></td>
+<td><ul>
+<li><p>教師說明監督式學習的核心概念—資料中同時包含「輸入特徵」與「正確答案」，並對照單元二僅處理資料但尚未訓練模型的狀態。</p></li>
+</ul>
+<ul>
+<li><p>教師解說「監督式學習」的主要類型：分類與迴歸</p></li>
+</ul>
+</td>
+<td></td>
+<td colspan="2" style="text-align: left;"><p>參考教材: <a
+href="https://letranger.github.io/AI/20221023101626-監督式學習.html">https://letranger.github.io/AI/20221023101626-<strong>監督式學習</strong>.html</a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>監督式學習體驗（15分鐘）</p></td>
+<td><ul>
+<li><p>在開始介紹監督式學習概念前，先請各組學生至Teachable
+Machine網站(<a
+href="https://teachablemachine.withgoogle.com/%E9%AB%94%E9%A9%97"><u>https://teachablemachine.withgoogle.com/</u></a>)體驗監督式學習的實際運作流程。</p></li>
+<li><p>本活動目的：讓學生先看見『資料＋標籤→訓練→推論』流程，不進入分類器演算法細節；分類器原理將在單元四處理。</p></li>
+<li><p>完成上述活動後，教師引導學生思考下列問題:</p>
+<ol type="1">
+<li><p>為什麼需要提供訓練的資料(照片或影片)？</p></li>
+<li><p>從Webcam擷取的每一張圖片，各自代表什麼意義？</p></li>
+<li><p>給予的影像與原先訓練的分類結果如有差異，是否仍可以進行分類結果的判斷？</p></li>
+</ol></li>
+</ul></td>
+<td></td>
+<td colspan="2"><p>Teachable Machine (<a
+href="https://teachablemachine.withgoogle.com/%E9%AB%94%E9%A9%97"><u>https://teachablemachine.withgoogle.com/</u></a>
+)</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>理解模型的應用（10分鐘）</p></td>
+<td><ul>
+<li><p>學生下載訓練後的模型，以教師提供之程式碼於本機執行，以理解模型之用途與應用方式。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>迴歸運作原理解說（10分鐘）</p></td>
+<td><ul>
+<li><p>教師解說「迴歸」的概念。</p></li>
+<li><p>教師以實例「由年齡預測身高」的範例實際解說「迴歸」的運作原理。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"><p>參考教材: <a
+href="https://letranger.github.io/AI/20221023154410-regression.html"><u>https://letranger.github.io/AI/20221023154410-regression.html</u></a></p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>迴歸實作1（15分鐘）</p></td>
+<td><ul>
+<li><p>教師以範例「波士頓房價」帶領學生實作「迴歸」模型，以如下步驟體驗AI模型的運作流程。</p>
+<ol type="1">
+<li><p>讀取資枓集</p></li>
+<li><p>資料預處理-處理缺漏值</p></li>
+<li><p>資料標準化</p></li>
+<li><p>觀察資料</p></li>
+<li><p>準備資料集</p></li>
+<li><p>建立模型</p></li>
+<li><p>評估模型</p></li>
+</ol></li>
+</ul></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"><p>範例連結: <a
+href="https://colab.research.google.com/drive/1Ok-3DCvM-rIW_-1ar2GvRbrfYcVv_Rm0?usp=sharing"><u>https://Google
+Colab.research.google.com/drive/1Ok-3DCvM-rIW_-1ar2GvRbrfYcVv_Rm0?usp=sharing</u></a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>迴歸實作2（15分鐘）</p></td>
+<td><ul>
+<li><p>教師以範例「簡易成績預測」帶領學生實作「迴歸」模型，以如下步驟體驗AI模型的運作流程。</p></li>
+</ul>
+<ol type="1">
+<li><p>讀取資枓集</p></li>
+<li><p>資料預處理-處理缺漏值</p></li>
+<li><p>資料標準化</p></li>
+<li><p>觀察資料</p></li>
+<li><p>準備資料集</p></li>
+<li><p>建立模型</p></li>
+<li><p>評估模型</p></li>
+</ol></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>卜聖卦活動 2：AI 迴歸預測（20
+分）</p></td>
+<td><ul>
+<li><p>各組學生依教師提供之歷屆學生成績記錄建立並評估模型效能，任務包括：</p></li>
+<li><p>預測高一下各科成績</p></li>
+<li><p>預測高二下各科成績</p></li>
+</ul></td>
+<td><p><strong>卜聖卦活動評量標準</strong></p></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課後個人作業</p></td>
+<td><ul>
+<li><p>下載Teachable Machine訓練好的Model，撰寫python程式碼於Google
+Colab執行</p></li>
+</ul>
+<p>===<strong>[</strong>個人作業<strong>3/CLASS]Model training and
+using===</strong></p>
+<ol type="1">
+<li><p>選擇兩類圖片各若干張，上傳至Teachable
+Machine網站進行訓練</p></li>
+<li><p>匯出模組</p>
+<ol type="1">
+<li><p>選擇Tensorflow project,</p></li>
+<li><p>下載訓練好的模組(keras)</p></li>
+<li><p>複製使用模組的範例程式</p></li>
+</ol></li>
+<li><p>於Google Colab修改、執行程式</p>
+<ol type="1">
+<li><p>將程式貼至Google Colab</p></li>
+<li><p>上傳模組 (Google Colab上傳檔案方式<a
+href="https://medium.com/pyradise/%E4%B8%8A%E5%82%B3%E6%AA%94%E6%A1%88%E5%88%B0google-colab-dd5369a0bbfd"><u>請參閱這裡</u></a>)</p></li>
+<li><p>上傳測試照片</p></li>
+<li><p>修改程式中測試照片名稱</p></li>
+<li><p>執行程式，觀察預測結果</p></li>
+</ol></li>
+<li><p>撰寫報告(PDF)，內容包含</p>
+<ol type="1">
+<li><p>班級座號、姓名、moodle ID</p></li>
+<li><p>你上傳到兩類別的圖片張數及縮圖(螢幕擷圖)</p></li>
+<li><p>你的測試結果，至少包含三次測試，越多越好，其中應包含以下幾種case，各附上測試照片及預測結果(機率)</p>
+<ol type="1">
+<li><p>正確被歸類至第一類</p></li>
+<li><p>正確被歸類至第二類</p></li>
+<li><p>錯誤分類</p></li>
+</ol></li>
+<li><p>解釋說明你的測試心得</p></li>
+</ol></li>
+</ol></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 60%" />
+<col style="width: 11%" />
+<col style="width: 1%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="5"
+style="text-align: center;"><p>單元四：監督式學習-分類</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td
+style="text-align: left;"><p>本單元延續前一單元「監督式學習－迴歸」的學習經驗，進一步引導學生理解另一類常見的監督式學習任務──<strong>分類（Classification）</strong>。</p>
+<p>課程透過圖片分類辨識活動，引領學生認識<strong>特徵值、特徵空間與分類器</strong>的基本概念，並理解機器學習如何依據資料特徵，將新資料判定為「屬於哪一類」。</p>
+<p>教學內容以<strong>最短距離分類器與 KNN
+分類器</strong>為核心，不著重演算法推導或完整程式實作，而是聚焦於分類流程、判斷依據與分類結果的意義，並將分類模型對應至「學測級分區間」與「落點判斷」等真實應用情境。</p></td>
+<td colspan="2"><p>時間</p></td>
+<td><p>共 <u>2</u> 節， <u>100</u> 分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="4" style="text-align: left;"><ol type="1">
+<li><p>理解分類任務在監督式學習中的角色與特性。</p></li>
+<li><p>能區分「迴歸」與「分類」在預測目標上的差異。</p></li>
+<li><p>認識最短距離分類器與 KNN 分類器的基本運作概念。</p></li>
+<li><p>能解讀分類模型的判斷結果，並說明其依據。</p></li>
+<li><p>能將分類概念應用於學測級分／落點判斷情境，並反思其限制。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td colspan="2" style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機（5 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師引導學生回顧單元三的「分數預測（迴歸）」，提問：「如果我們只想知道落在哪個級分區間或校系類型，而非精確分數，該怎麼做？」</p></li>
+</ul></td>
+<td><p>課堂提問</p></td>
+<td colspan="2"
+style="text-align: left;"><p>藉由展示同儕作品，給予學生動機、壓力與學習機會。</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>分類任務簡介（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明分類的核心概念：預測結果為「類別」，並以學測級分、是否達門檻、校系落點等情境說明分類的應用。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2" style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>分類簡介（5分鐘）</p></td>
+<td
+style="text-align: left;"><p>教師介紹分類器的基本運作原理（歐幾里德公式）。</p></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>最短距離分類器介紹（5分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師向學生說明最短距離分類器的運作原理。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>以實際範例示範「最短距離分類器」的運作方式（10分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>貓與狗在外觀上較明顯的區別(特徵)為頭部大小及尾巴長度，其中:</p></li>
+<li><p>頭部大小:計算圖中動物的頭部與身體比例，將比 例值分為 10
+個類別，比例值越高，代表頭部所佔面積越大。</p></li>
+<li><p>尾巴長度:計算圖中動物尾巴與身體長度比例，將比例值分為 10
+個類別，比例值越高，代 表尾巴越長。</p></li>
+<li><p>這個資料集裡有 8 張照片，其中兩張為：</p></li>
+<li></li>
+<li><p>問題：如果出現了一張新動物的圖片，在測量出這張新照片中動物的特徵值後，我們如何利用現有的這
+8 張圖的訓練資料來判斷新圖裡的動物是貓還是狗?</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>線上個人作業：分類器實作（15分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生依據對最短距離分類器的認識，自行撰寫python程式完成最短距離分類器實作。</p>
+<ul>
+<li><p>已知有兩類資料，其特徵值以二維list表示如下：請以Python撰寫一最短距離分類器，輸入任一新資料的特徵數據，判斷該資料應歸類為哪一組?</p></li>
+<li><p>groupA = [[4, 6] ,[5,7] ,[5,8] ,[5.8,6] ,[6,6] ,[6,7] ,[7,5] ,[7,7] ,[8,4] ,[9,5]]</p></li>
+<li><p>groupB = [[2,2] ,[4,2] ,[4,4] ,[5,4] ,[5,3] ,[6,2]]</p></li>
+<li><p>要求</p>
+<ol type="1">
+<li><p>輸入特徵值 6, 7，輸出這筆新資料應該歸入哪一個類別</p></li>
+<li><p>輸入特徵值 4.1, 4.1，輸出這筆新資料應該歸入哪一個類別</p></li>
+</ol></li>
+</ul></li>
+</ul></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"><ul>
+<li><p>利用作業讓學生實現對於理論的理解</p></li>
+<li><p>本作業提供基本框架，學生只需實作分類器演算法</p></li>
+</ul></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>KNN分類器介紹（10分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師向學生說明KNN分類器的運作原理。</p></li>
+<li><p>教師講解KNN分類器的運作範例。</p></li>
+</ul></td>
+<td></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>課堂任務：KNN分類器實作（搭配學習單演練）（20分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>延續先前講述KNN分類器內容，依據教材規劃之課堂練習，讓學生計算資料點(5,5)到教材圖3-9中，A、B兩個不同類別資料點之歐幾里得距離，並填寫在學習單中。</p></li>
+<li><p>教師引導學生思考：當K為各種不同值時的狀況。</p></li>
+<li><p>教師引導學生思考：K值設定為「奇數」之原因為何？</p></li>
+</ul></td>
+<td><p>作業完成度</p></td>
+<td colspan="2"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>卜聖卦活動 3：分類式落點預測（15
+分）</p></td>
+<td
+style="text-align: left;"><p>各組學生以教師提供之成績資料，嘗試將學生預測為不同級分區間或落點類別，並與人類直覺判斷進行比較。</p></td>
+<td><p><strong>卜聖卦活動評量標準</strong></p></td>
+<td colspan="2" style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元五：非監督式學習</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td
+style="text-align: left;"><p>本單元銜接單元四「監督式學習－分類」的經驗，改以「<strong>沒有標準答案（未標記資料）</strong>」的情境切入，讓學生理解：當資料沒有類別/分數標籤時，AI
+仍可透過資料的結構與相似度，將資料<strong>自動分群</strong>或找出<strong>異常點</strong>。</p>
+<p>課程以 <strong>K-Means 分群</strong>為核心，搭配互動 Demo
+與簡化計算活動，讓學生在「看得見的分群過程」中掌握：<strong>特徵空間、距離、群中心、迭代收斂、K
+值選擇的困難</strong>；並延伸介紹
+<strong>階層式分群</strong>如何用樹狀結構協助決定群數。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p><strong>認識</strong>非監督式學習的概念，並能說明其與監督式學習的差異。</p></li>
+<li><p><strong>能說明</strong>分群（Clustering）的目的與常見應用情境（如客群分群、圖片自動分類）。</p></li>
+<li><p><strong>瞭解</strong>K-Means 的運作流程（決定
+K、初始化中心、分群、更新中心、重複迭代至穩定）。</p></li>
+<li><p><strong>能舉例說明</strong>K
+值選擇的困難，並理解階層式分群提供的解法方向。</p></li>
+<li><p><strong>能實作</strong>K-Means 分群（以互動 Demo
+或簡化程式），並能解讀分群結果的意義與限制。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：從「有答案」到「沒答案」（5
+分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師提問對照：</p></li>
+<li><p>單元三/四：資料有標籤（分數/級分）→ 可訓練迴歸/分類。</p></li>
+<li><p>若只有「一堆成績資料/一堆照片」，但沒有級分標籤 → AI
+還能做什麼？</p></li>
+<li><p>引出「非監督式學習：不做預測，而是找結構/規律」。</p>
+</li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>非監督式學習目的與類型概覽（10
+分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師用投影片整理：</p>
+<ol type="1">
+<li><p>分群（clustering）</p></li>
+<li><p>異常檢測（anomaly detection）</p></li>
+<li><p>降維（dimension reduction）</p></li>
+</ol></li>
+<li><p>並用生活例子快速對應（客群分群/詐欺交易/資料視覺化）。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>K-Means
+Demo：先「看懂」分群是怎麼動的（15 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生使用投影片中的 <strong>K-Means Clustering
+Demo</strong>（互動網站）：</p>
+<ol type="1">
+<li><p>調整 K 值（2、3、5…）觀察結果差異。</p></li>
+<li><p>播放/暫停迭代，看「中心點移動」與「分群變化」。</p></li>
+<li><p>指定觀察任務：每組截圖 2 張（不同
+K），並寫一句話說明差異。</p></li>
+</ol></li>
+</ul></td>
+<td
+style="text-align: left;"><p>小組繳交截圖＋一句話說明（Padlet/表單）</p></td>
+<td
+style="text-align: left;"><p>https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>k-means演算法介紹與實作（15分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師利用教材範例實際演示K-Means的原理。</p></li>
+<li><p>教師用「五步驟」口訣統整：</p></li>
+<li><p>① 決定 K → ② 選初始中心 → ③ 依最近中心分群 → ④ 更新群中心 → ⑤
+重複直到不再變化。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>K
+值困境：同一份資料可以分成不同答案（8 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示：同一資料分成 3/4/5
+群，結果都「看似合理」。引導學生說出：</p>
+<ol type="1">
+<li><p>K 值不同 → 解釋不同（但未必誰對誰錯）</p></li>
+<li><p>分群不是「唯一正解」而是「分析視角」</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>階層式分群法簡介（10分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>介紹階層式分群法的原理、類型</p></li>
+</ul>
+</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><p>和AI做朋友: 4-3</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>階層式分群演算法介紹與實作演練（15分鐘）</p></td>
+<td style="text-align: left;"><ol type="1">
+<li><p>教師先介紹階層式分群演算法之種類及差異</p></li>
+<li><p>教師在教材中以聚合法為例進行說明</p></li>
+</ol></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><p>和AI做朋友: 4-3</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>小練習：手做一次「聚合式」合併順序（10
+分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>給 6 個點（A–F）簡圖：</p>
+<ol type="1">
+<li><p>找最近的兩點合併成群（G1）。</p></li>
+<li><p>再找最近的兩群合併（G2…）。</p></li>
+<li><p>讓學生寫出合併順序（不做複雜計算，可用目測＋簡單距離）。</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>學習單（合併順序）</p></td>
+<td style="text-align: left;"><p>和AI做朋友: 4-3</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>K-Means實作示例（10分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師示範如何以K-Means實作影像壓縮</p></li>
+</ul>
+</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課堂練習解說（5分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師解說上述示例之程式細節</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>[分組作業]卜聖卦活動
+4：學習輪廓分群</p></td>
+<td style="text-align: left;"><ul>
+<li><p>本作業延續「卜聖卦」課程主線，讓學生在<strong>沒有標準答案</strong>的情境下，實際體驗非監督式學習如何透過資料本身的結構，找出不同的「學習輪廓（Learning
+Profiles）」。</p></li>
+<li><p>學生將利用歷屆學生成績資料，透過 <strong>K-Means
+分群</strong>，嘗試將學生分為不同群組，並解讀各群的特徵，作為後續
+<strong>模型選擇、預測策略或專題方向</strong> 的依據。</p></li>
+<li><p><strong>【任務一】資料準備與理解</strong></p></li>
+</ul>
+<p>教師提供一份
+<strong>歷屆學生成績資料集</strong>（欄位例如：國文、英文、數學、自然、社會，或已完成單元二之標準化資料）。</p>
+<p>各組需完成：</p>
+<ol type="1">
+<li><p>確認資料使用的特徵欄位（至少 3 科成績）</p></li>
+<li><p>說明本次分群「不使用任何標籤（如級分、落點）」的原因</p></li>
+</ol>
+<ul>
+<li><p><strong>【任務二】K-Means 分群實作</strong></p></li>
+</ul>
+<p>請各組使用下列方式之一完成分群：</p>
+<ul>
+<li><p><strong>方式 A（建議）</strong>：Python（sklearn
+KMeans）</p></li>
+<li><p><strong>方式 B</strong>：課堂使用之互動式 K-Means
+Demo（需清楚截圖與說明）</p></li>
+</ul>
+<p>實作要求：</p>
+<ol type="1">
+<li><p>嘗試 <strong>K = 2、3、4</strong> 三種分群結果</p></li>
+<li><p>紀錄每種 K 值下：</p>
+<ul>
+<li><p>各群人數</p></li>
+<li><p>各群在各科目的平均表現（可用表格）</p></li>
+</ul></li>
+</ol>
+<ul>
+<li><p><strong>【任務三】選擇 K 值並解釋理由</strong></p></li>
+</ul>
+<p>各組需：</p>
+<ol type="1">
+<li><p>選擇一個你們認為「最有意義」的 K 值</p></li>
+<li><p>說明理由，例如：</p>
+<ul>
+<li><p>各群差異是否清楚？</p></li>
+<li><p>群內是否具備相似學習特徵？</p></li>
+<li><p>是否有助於後續分析或預測？</p></li>
+</ul></li>
+</ol>
+<ul>
+<li><p><strong>【任務四】學習輪廓命名與解讀（核心任務）</strong></p></li>
+</ul>
+<p>請為每一群學生進行「學習輪廓」描述，包含：</p>
+<ul>
+<li><p>群組代號（如 Group A / B / C）</p></li>
+<li><p>該群的特徵描述（例如）：</p>
+<ul>
+<li><p>平均型</p></li>
+<li><p>偏理組</p></li>
+<li><p>偏文組</p></li>
+<li><p>波動型</p></li>
+<li><p>高成就但不穩定型</p></li>
+</ul></li>
+<li><p>每群至少 <strong>2–3 句文字說明</strong></p></li>
+</ul>
+<ul>
+<li><p><strong>【任務五】卜聖卦主線反思（必寫）</strong></p></li>
+</ul>
+<p>請各組共同回答下列問題（文字即可）：</p>
+<ol type="1">
+<li><p>若你要對「某一群學生」進行成績預測，</p>
+<ul>
+<li><p>你會選擇迴歸還是分類？為什麼？</p></li>
+</ul></li>
+<li><p>分群結果是否能幫助你理解：</p>
+<ul>
+<li><p>為何同樣的模型，對不同學生預測效果不同？</p></li>
+</ul></li>
+<li><p>你認為「分群」在整個 AI 預測流程中，扮演什麼角色？</p></li>
+</ol>
+<ul>
+<li><p><strong>繳交內容（PDF 結構建議）</strong></p></li>
+</ul>
+<ol type="1">
+<li><p>封面（課程名稱、班級、組別、組員）</p></li>
+<li><p>使用資料與特徵說明</p></li>
+<li><p>K = 2 / 3 / 4 分群結果比較（表格或圖）</p></li>
+<li><p>最終選定 K 值與理由</p></li>
+<li><p>各群「學習輪廓」命名與解釋</p></li>
+<li><p>卜聖卦主線反思（第 五 項）</p></li>
+</ol></td>
+<td
+style="text-align: left;"><p><strong>卜聖卦活動評量標準</strong></p></td>
+<td style="text-align: left;"><p>自編作業:</p>
+<p><a
+href="https://moodle.tnfsh.tn.edu.tw/mod/assign/view.php?id=2681">https://moodle.tnfsh.tn.edu.tw/mod/assign/view.php?id=2681</a></p></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元六：感知器、神經網路與深度學習</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td
+style="text-align: left;"><p>本單元為學生<strong>首次真正理解「模型如何被訓練」的關鍵轉折點</strong>。<br />
+課程從「單一感知器」出發，逐步建立多層神經網路的概念，讓學生理解：</p>
+<ul>
+<li><p>AI 並非「突然變準」，而是<strong>透過誤差 → 回饋 →
+修正參數</strong>逐步學習</p></li>
+<li><p>Activation Function、Loss、Optimizer 各自扮演的角色</p></li>
+<li><p>為何「深度」能帶來更強的表示能力，但也伴隨過度擬合風險</p></li>
+</ul>
+<p>本單元<strong>不強調數學推導</strong>，而是透過：</p>
+<ul>
+<li><p>邏輯閘（AND / OR / XOR）</p></li>
+<li><p>實際 Keras 程式碼</p></li>
+<li><p>視覺化訓練結果</p></li>
+</ul>
+<p>協助學生建立「模型訓練流程的直覺理解」，為後續 CNN、YOLO、LSTM
+做好心理與技術準備。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p>認識感知器與神經網路的基本結構</p></li>
+<li><p>理解 Activation Function 在模型中的作用</p></li>
+<li><p>能解釋 Loss、Optimizer、Accuracy 的意義</p></li>
+<li><p>能使用 Keras 建立並訓練簡單神經網路</p></li>
+<li><p>理解「為何 XOR 問題需要多層神經網路」</p></li>
+<li><p>將神經網路視為「可訓練的分類／迴歸模型」</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機（5 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>回顧前單元分類與分群結果，提問：「如果模型判錯，它怎麼知道要改？」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>感知器概念（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>介紹感知器＝加權＋偏差＋Activation</p></li>
+</ul>
+</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>Story of Gate（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>以 OR / AND / NAND 為例，示範感知器如何完成分類</p></li>
+<li><p>說明線性可分問題，展示成功分類</p></li>
+</ul>
+</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>Activation Function（15 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明 Step / Sigmoid / ReLU / Softmax 的用途差異</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>神經網路結構（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>Input → Hidden → Output 的意義</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>多層感知器（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明「感知器組合起來 = 神經網路」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>Keras 實作示範（15 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>建立 2-layer NN（Dense + ReLU + Softmax）</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>神經網路 ≠ 魔法（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>強調：資料 × 結構 × 參數 才能學習</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>訓練結果解讀（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>觀察 loss / accuracy 曲線</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>深度學習定位（10 分）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明 DNN 與後續 CNN / LSTM 的關係</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元七：從神經網路到深度學習</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td style="text-align: left;"><p>本單元以「深度學習（Deep
+Learning）」為核心主題，建立學生對
+<strong>AI／機器學習／深度學習的關係</strong>、以及深度學習在
+<strong>資料流程（SOP）</strong>、<strong>資料分割</strong>、<strong>Layer／損失函數／優化器</strong>
+的運作觀念。課程也會以 Keras
+的最小可行程式碼（MVP）示範典型任務（文字二元分類、影像分類），讓學生理解：</p>
+<ol type="1">
+<li><p>「深度」本質上是
+<strong>層數增加所帶來的階層式特徵抽取</strong></p></li>
+<li><p>訓練其實就是：<strong>用 loss 衡量錯誤，靠 optimizer
+系統性調整大量權重</strong></p></li>
+<li><p>評估不是看單一分數，而是能讀懂 <strong>train/val
+曲線與過度配適</strong></p></li>
+</ol></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p><strong>認識
+AI／機器學習／深度學習之間的關係，說明深度學習的核心特徵（多層特徵抽取）。</strong></p></li>
+<li><p><strong>能說明深度學習的基本
+SOP（資料→模型→訓練→評估→調整）。</strong></p></li>
+<li><p><strong>瞭解資料分割（train/val/test）與交叉驗證（K-Fold）的目的，能舉例說明避免資訊洩漏的做法。</strong></p></li>
+<li><p><strong>能說明
+Layer、損失函數、優化器三者的角色分工，並連結到「迴歸訂正」的概念。</strong></p></li>
+<li><p><strong>能解讀訓練／驗證曲線與指標（accuracy、loss），判斷是否出現過度配適並提出基本改善方向。</strong></p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：深度學習到底「深」在哪？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教- 教師展示「AI / ML / DL」關係圖。</p></li>
+<li><p>提問：同樣是學習，為何深度學習近年特別成功？</p></li>
+<li><p><strong>深度＝更多層＝更階層化的特徵</strong></p></li>
+<li></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>深度學習為何有效：層數與特徵抽取（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>以影像辨識為例說明：</p></li>
+<li><p>層數增加可階層性拆解問題（先簡單後複雜）。</p></li>
+<li><p>非線性（ReLU）讓模型具備更高表現力。</p></li>
+<li><p>每一層都在「重新組合」前一層的訊息，形成更抽象的特徵。</p></li>
+<li><p>補充：層數並非越多越好，可能出現訓練困難/誤差反增（引出 ResNet
+的動機）。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>知名模型簡介（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>VGG</p></li>
+<li><p>GoogleNet</p></li>
+<li><p>ResNet</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>CPU v.s. GPU（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>解說CPU與GPU的差異</p></li>
+<li><p>解說Colab環境中如何設定相關硬體環境</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>深度學習 SOP：從資料到模型（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師整理 SOP：</p></li>
+</ul>
+<ol type="1">
+<li><p>資料載入/預處理</p></li>
+<li><p>建模</p></li>
+<li><p>訓練</p></li>
+<li><p>評估/修改</p></li>
+<li><p>發佈/應用。</p></li>
+</ol>
+<ul>
+<li><p>強調「回到第 3 步」：訓練與調整是迭代循環。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作練習（15 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p><strong>二元分類：IMDB</strong></p></li>
+<li><p><strong>迴歸問題：預測房價</strong></p></li>
+<li><p><strong>教師提供基本架構，學生進行後續架構修改</strong></p></li>
+</ul></td>
+<td style="text-align: left;"><p>Model accuracy</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作練習（15 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p><strong>二元分類：IMDB</strong></p></li>
+<li><p><strong>迴歸問題：預測房價</strong></p></li>
+<li><p><strong>教師提供基本架構，學生進行後續架構修改</strong></p></li>
+</ul></td>
+<td style="text-align: left;"><p>Model accuracy</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料集分割（10分鐘）</p></td>
+<td
+style="text-align: left;"><p>教師講述必須進行資料分割的原因(overfitting)，以及一般進行資料分割的處理方法。</p>
+<ul>
+<li><p>訓練集（training):
+舉例來說就是上課學習。主要用在訓練階段，用於模型擬合，直接參與了模型參數調整的過程。</p></li>
+<li><p>驗證集（validation）:
+舉例來說就是模擬考，你會根據模擬考的成績繼續學習、或調整學習方式重新學習。在訓練過程中，用於評估模型的初步能力與超參數調整的依據。不過驗證集是非必需的，不像訓練集和測試集。如果不需要調整超參數，就可以不使用驗證集。</p></li>
+<li><p>測試集（test）就像是學測，用來評估你最終的學習結果。用來評估模型最終的泛化能力。為了能評估模型真正的能力，測試集不應該為參數調整、選擇特徵等依據。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><p>參考教材:<a
+href="https://letranger.github.io/AI/20221023130936-%E8%B3%87%E6%96%99%E9%A0%90%E8%99%95%E7%90%86.html"><u>https://letranger.github.io/AI/20221023130936-資料預處理.html</u></a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>交叉驗證：K-Fold 的用途（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明：資料少或評估不穩定時，用多次切分取平均。</p></li>
+<li><p>流程：先保留測試集 → 訓練集做 K-Fold 找超參數 →
+用完整訓練集訓練最終模型 → 測試集最終評估。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td
+style="text-align: left;"><p>以程式實作CNN中的perceptron，藉此讓學生理解CNN的底層運作原理</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>卷積核直覺體驗（15 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p><strong>資料分割: IRIS / K-Fold Cross
+Validation</strong></p></li>
+<li></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元八：卷積神經網路</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td
+style="text-align: left;"><p>單元延續前一單元「深度學習」的學習經驗，進一步聚焦於<strong>影像資料專用的深度學習模型──卷積神經網路（CNN）</strong>。<br />
+課程將引導學生理解為何一般全連接神經網路不適合直接處理影像，並透過卷積、池化等設計，讓模型能逐層擷取影像特徵。</p>
+<p>在完成 CNN 基本概念與實作後，課程後段補充<strong>資料擴增（Data
+Augmentation）</strong>，協助學生理解在資料量不足的真實情境中，如何改善模型過度擬合問題，並為後續
+YOLO 與影像專題實作奠定基礎。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p>理解影像資料與一般數值資料在結構上的差異。</p></li>
+<li><p>認識卷積神經網路（CNN）的設計動機與核心概念。</p></li>
+<li><p>能說明卷積層、池化層在影像特徵擷取中的角色。</p></li>
+<li><p>能以簡單 CNN 模型完成影像分類實作。</p></li>
+<li><p>理解資料擴增的目的及實作方式，並說明其對模型訓練的影響。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p>引起動機：機器真的「看得懂」圖片嗎？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示「貓 vs 狗」、「／ vs ＼」影像</p></li>
+<li><p>提問：</p>
+<ol type="1">
+<li><p>電腦看到的是「貓」嗎？還是「一堆數字」？</p></li>
+<li><p>如果不手動定義特徵，模型怎麼分類？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>為什麼需要 CNN？（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師引導學生回顧前一單元的全連接神經網路</p></li>
+<li><p>說明影像攤平成一維資料所造成的問題</p></li>
+<li><p>引出 CNN 的三個設計重點：</p>
+<ol type="1">
+<li><p>區域感知</p></li>
+<li><p>權重共享</p></li>
+<li><p>特徵階層化 | 口頭回應 | 對照 DNN 與 CNN |</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>卷積層概念說明（15 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明卷積核（Kernel / Filter）的角色</p></li>
+<li><p>以視覺化圖示說明卷積運算流程</p></li>
+<li><p>解釋特徵圖（Feature Map）的意義|</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>池化層概念說明（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明池化層的目的</p></li>
+<li><p>解釋 Max Pooling 如何保留重要特徵</p></li>
+<li><p>討論池化對模型穩定度的影響</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>CNN 整體流程整理（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師整理 CNN 解題流程：</p></li>
+<li><p>影像 → 卷積 → 池化 → 全連接 → 分類</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>CNN 影像分類實作（15 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師提供範例 Notebook</p></li>
+<li><p>學生依步驟完成：</p>
+<ol type="1">
+<li><p>載入影像資料</p></li>
+<li><p>建立簡單 CNN 模型</p></li>
+<li><p>訓練並觀察準確率</p></li>
+</ol></li>
+<li><p>重點放在模型結構理解</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>模型訓練結果觀察與討論（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>比較訓練集與驗證集準確率</p></li>
+<li><p>討論模型是否出現過度擬合現象</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>資料擴增（Data Augmentation）概念（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師引導學生思考真實世界資料蒐集困難</p></li>
+<li><p>說明影像資料量不足時的常見問題</p></li>
+<li><p>說明資料擴增的核心精神</p></li>
+<li><p>介紹常見方式：</p></li>
+<li><p>旋轉、翻轉、縮放、亮度調整</p></li>
+<li><p>強調：資料擴增 ≠ 新資料</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>擴增前後訓練結果比較（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師示範加入資料擴增後的訓練結果</p></li>
+<li><p>引導學生比較 Loss / Accuracy 變化</p></li>
+<li><p>討論資料擴增的適用時機與限制</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課後作業</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生分組建立影像識別模型</p></li>
+<li><p>自行搜集圖片、利用資料擴增</p></li>
+<li></li>
+</ul></td>
+<td style="text-align: left;"><p>影像種類數目</p>
+<p>模型精確率</p></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元九：深度學習背後的數學理論</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td
+style="text-align: left;"><p>本單元回應學生在前一單元實作深度學習模型時常見的疑問：「模型為什麼會學？權重是怎麼被調整的？」<br />
+課程不以完整數學推導為目標，而是<strong>從高中已學過的微分與極值概念出發</strong>，引導學生理解深度學習中最核心的數學思想：<br />
+<strong>「找一組讓誤差最小的參數」</strong>。</p>
+<p>透過一維函數極小值、梯度下降法與反向傳播的概念性說明，協助學生建立「模型訓練
+≈ 不斷修正參數、讓錯誤變小」的整體認知，讓數學成為理解 AI
+的工具，而不是門檻。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p>認識「模型訓練」本質上是尋找誤差最小值的問題</p></li>
+<li><p>理解微分在「找極小值」中的角色</p></li>
+<li><p>說明梯度下降法的直觀意義（往哪裡改、為什麼要慢慢改）</p></li>
+<li><p>瞭解學習率（learning rate）對模型訓練的影響</p></li>
+<li><p>以概念層次說明反向傳播如何更新權重</p></li>
+<li><p>將數學概念連結到前面實作過的深度學習模型訓練流程</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：模型怎麼「變得比較準」？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師回顧前一單元 CNN 或深度學習模型的訓練畫面，特別是訓練過程中
+loss 逐步下降、accuracy 上升的情形，並提問：</p>
+<ol type="1">
+<li><p>模型一開始幾乎亂猜，後來為什麼會變準？</p></li>
+<li><p>模型裡的權重是「被誰」調整的？</p></li>
+</ol></li>
+<li><p>引導學生意識到：模型的進步並非偶然，而是來自一套可解釋的修正機制。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>誤差與最佳解的概念（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師以「考試成績預測」作為比喻：</p>
+<ol type="1">
+<li><p>預測值與實際值之間的差距，就是誤差</p></li>
+<li><p>好的模型不是猜一次，而是讓「整體誤差最小」</p></li>
+</ol></li>
+<li><p>在此引入成本函數（loss
+function）的概念，但不進行公式推導，只強調其意義：<strong>成本函數是一個用來衡量「模型現在有多差」的指標。</strong></p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>一維函數與極小值回顧（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師回顧高中數學中與本單元最相關的概念：</p>
+<ol type="1">
+<li><p>函數的極小值</p></li>
+<li><p>導數代表斜率與變化方向</p></li>
+</ol></li>
+<li><p>透過圖形直觀說明：想像站在山坡上，導數告訴你「往哪個方向走會下降」，而極小值就像是山谷最低點。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>梯度下降的直觀理解（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師將「找極小值」轉換成生活化比喻：<br />
+模型訓練就像是在黑暗中一步一步往谷底走。</p></li>
+<li><p>說明梯度下降法的三個核心概念：</p>
+<ol type="1">
+<li><p>方向：由導數（斜率）決定</p></li>
+<li><p>步伐大小：由學習率（learning rate）控制</p></li>
+<li><p>反覆修正：不斷重複更新參數</p></li>
+</ol></li>
+<li><p>並引導學生思考：</p>
+<ol type="1">
+<li><p>為什麼學習率太大，模型可能「跑過頭」？</p></li>
+<li><p>為什麼學習率太小，模型會學得很慢？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小結與快問快答（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>loss 是什麼？</p></li>
+<li><p>導數在訓練中的角色？</p></li>
+<li><p>學習率太大／太小會怎樣？</p></li>
+</ul></td>
+<td style="text-align: left;"><p>口頭檢核</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>從一維到多維：為什麼需要「梯度」（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>參數不只一個，會同時調很多方向</p></li>
+<li><p>梯度＝各方向斜率的集合，用來決定整體修正方向</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>反向傳播在做什麼：誤差怎麼「往回分配責任」（20
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>前向傳播：算出預測</p></li>
+<li><p>計算誤差：得到 loss</p></li>
+<li><p>反向傳播：把誤差影響「往回傳」，讓每一層知道該修多少</p></li>
+<li><p>強調概念：每個權重都對最終誤差負責一部分，因此需更新</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>連結實作：你其實早就用過（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>對照程式碼中的 optimizer、loss</p></li>
+<li><p>說明：框架做了微分與更新；本單元重點是理解流程與意義</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>課堂檢核與總結（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生書面 3 題（可作形成性評量）：</p></li>
+<li><p>為什麼深度學習需要「找極小值」？</p></li>
+<li><p>學習率太大會造成什麼問題？</p></li>
+<li><p>用一句話描述反向傳播在做什麼。</p></li>
+<li><p>教師統整：訓練＝用梯度資訊反覆修正參數，使 loss 下降</p></li>
+</ul></td>
+<td style="text-align: left;"><p>學習單</p></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元十：時間序列預測</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td><p>本單元引導學生面對<strong>真正困難的預測問題</strong>：<strong>當未來受到過去連續影響時，AI
+要如何做判斷？</strong></p>
+<p>課程由 <strong>CNN
+的限制</strong>切入，說明為何影像模型不適合處理「成績變化、股價、空氣品質」等時間序列資料，進而介紹
+<strong>RNN（遞迴神經網路）</strong>
+的核心概念——<strong>隱藏狀態（記憶）</strong>。</p>
+<p>透過簡化的 RNN 推演與實作示例，學生將理解：</p>
+<ul>
+<li><p>RNN
+並不是「預測未來」，而是<strong>根據過去資料的模式進行延續推測</strong></p></li>
+<li><p>所謂 AI 卜卦，本質上是「用歷史記憶做出條件式猜測」</p></li>
+<li><p>最後，正式導入
+<strong>「卜聖卦活動：時間序列預言者」</strong>，讓學生</p>
+<ul>
+<li><p>對同一段歷史資料進行未來推測，並反思：</p></li>
+<li><p><strong>當資料本身就不穩定時，誰的卜卦比較可信？為什麼？</strong></p></li>
+</ul></li>
+</ul></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3"><ol type="1">
+<li><p>認識時間序列資料的特性，並說明其與一般資料的差異</p></li>
+<li><p>說明 CNN 與 RNN 在資料處理觀點上的不同</p></li>
+<li><p>理解 RNN 中「隱藏狀態（hidden state）」的角色與功能</p></li>
+<li><p>能以流程方式描述 RNN 的運作（輸入 → 記憶更新 → 輸出）</p></li>
+<li><p>能解讀簡化的時間序列預測結果與圖表</p></li>
+<li><p>能實際建立時間序列預測模型</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：如果資料「有前情」，AI
+該怎麼辦？（5分鐘）</p></td>
+<td><ul>
+<li><p>教師引導學生回顧前一單元 CNN 的應用情境，並提出問題：</p></li>
+<li><p>CNN 為什麼擅長處理影像？</p></li>
+<li><p>如果資料不是圖片，而是：</p>
+<ol type="1">
+<li><p>一連串成績變化</p></li>
+<li><p>每小時 PM2.5</p></li>
+<li><p>每日股價漲跌CNN 還適合嗎？</p></li>
+</ol></li>
+<li><p>教師總結：CNN
+關心的是「空間關係」，但這些資料關心的是「時間關係」。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>RNN
+的核心想法：把「前情提要」帶進來（10 分鐘）</p></td>
+<td><ul>
+<li><p>教師介紹 RNN
+的基本概念，重點放在直覺理解，而非數學推導：</p></li>
+</ul>
+<ul>
+<li><p>RNN 不一次看完所有資料</p></li>
+<li><p>每個時間點都會：</p>
+<ul>
+<li><p>讀入新資料</p></li>
+<li><p>同時參考「上一刻留下的記憶」</p></li>
+</ul></li>
+<li><p>這份記憶稱為 <strong>隱藏狀態（hidden state）</strong></p></li>
+</ul>
+<ul>
+<li><p>教師可用「追劇」「看連續小說」作為比喻。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>RNN 神經元內部運作（15
+分鐘）</p></td>
+<td><ul>
+<li><p>配合教材圖示說明：</p>
+<ol type="1">
+<li><p>輸入：當下資料（例如今天的成績變化）</p></li>
+<li><p>記憶：上一時間點的隱藏狀態</p></li>
+<li><p>輸出：目前的判斷或預測</p></li>
+</ol></li>
+<li><p>教師強調一句關鍵話：<strong>RNN
+的判斷，是「累積記憶後的結果」，不是單一資料的反應。</strong></p></li>
+<li><p>對照RNN神經元內部結構，以Python完成RNN核心</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>RNN模型的實作範例：從訓練到預測</strong></p>
+<p>（15 分鐘）</p></td>
+<td><ul>
+<li><p>用一個簡單的
+RNN（SimpleRNN）模型，學會預測一段帶雜訊的週期性時間序列的未來值。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>LSTM模型的股價預測</strong></p>
+<p>（15 分鐘）</p></td>
+<td><ul>
+<li><p>用一個簡單的 LSTM模型，學會預測股價的未來值。</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>卜聖卦活動5：時間序列模型的段考預測</strong>（35
+分鐘）</p></td>
+<td><ul>
+<li><p><strong>依據組員一年級全學年、二上以及二下第一次段考成績，以LSTM/RNN建構預測模型，並以此預測各組員二下第二次段考成績</strong></p></li>
+</ul></td>
+<td
+style="text-align: left;"><p><strong>卜聖卦活動評量標準</strong></p></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4" style="text-align: center;"><p>單元十一：YOLO</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td style="text-align: left;"><p>本單元以 <strong>YOLOv8</strong>
+為核心，讓學生從「現成模型直接推論」出發，進一步理解物件偵測的輸出（bbox、class、confidence），並完成「自訂資料集→標註→訓練→測試→整合應用」的完整流程。最後以課堂任務形式，要求學生把
+YOLO
+應用在可展示的情境中（例如：學生證偵測、即時點名、人臉/物件整合、偵測後觸發動作）。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p><strong>認識</strong> YOLO
+的核心概念（單階段偵測、bbox/類別/信心度輸出）。</p></li>
+<li><p><strong>能說明</strong> YOLO 與傳統 OpenCV
+偵測在功能與使用情境上的差異（可用性、準確率、擴充性）。</p></li>
+<li><p><strong>能操作</strong> YOLOv8
+現成模型，完成靜態影像與即時鏡頭推論。</p></li>
+<li><p><strong>能完成</strong>
+自訂資料集的建立與標註（makesense.ai），並正確配置 data.yaml。</p></li>
+<li><p><strong>能實作</strong> 自訓 YOLO
+模型的訓練與測試，並解讀訓練輸出指標與結果檔案（runs/weights/results）。</p></li>
+<li><p><strong>能舉例說明</strong> YOLO
+偵測結果在真實應用中可能的限制（資料偏差、誤判、光線/角度、門檻值 conf
+等），並提出改善策略。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：AI 真的能「看懂」嗎？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示：同一張照片用 YOLO
+框出多個物件（人、手機、杯子等）</p></li>
+<li><p>提問引導：</p>
+<ol type="1">
+<li><p>YOLO 做的是「分類」還是「定位＋分類」？</p></li>
+<li><p>框框位置是怎麼來的？信心度代表什麼？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>學生回答</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>YOLO 的輸出是什麼（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>用學生看得懂的方式說清楚三件事：</p>
+<ol type="1">
+<li><p>bbox：物件在哪裡（矩形框）</p></li>
+<li><p>class：物件是什麼（類別）</p></li>
+<li><p>confidence：模型有多肯定（門檻值會影響偵測數量與誤判）</p></li>
+</ol></li>
+<li><p>點出「YOLO = 一次看完就決定」的直覺：快速、適合即時</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作 1：靜態照片偵測（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生完成：</p>
+<ol type="1">
+<li><p>安裝套件（ultralytics）</p></li>
+<li><p>載入 yolov8n.pt</p></li>
+<li><p>對圖片推論並顯示結果</p></li>
+</ol></li>
+<li><p>教師提醒常見問題：</p>
+<ol type="1">
+<li><p>路徑、權限、圖片格式</p></li>
+<li><p>results[0].plot() / show() 的差異（依環境）</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>學生模型能否正常運作</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作 2：即時偵測（本機 webcam）（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生完成：</p>
+<ol type="1">
+<li><p>開啟 webcam</p></li>
+<li><p>每幀推論並顯示框</p></li>
+<li><p>設定離開鍵（q）</p></li>
+</ol></li>
+<li><p>延伸提示（不強求）：</p>
+<ol type="1">
+<li><p>調整 conf 看看結果差異</p></li>
+<li><p>解析度與推論速度取捨（CPU 環境尤其有感）</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>學生模型能否正常運作</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小結與檢核（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>快速口頭檢核（或 3 題小測）：</p>
+<ol type="1">
+<li><p>bbox/class/confidence 各代表什麼？</p></li>
+<li><p>conf 調高會發生什麼事？</p></li>
+<li><p>YOLO 適合什麼應用？不適合什麼？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：COCO 的 80
+類不夠用，怎麼「教它認得學生證」？（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>問題：</p>
+<ol type="1">
+<li><p>YOLO 能認得「學生證」嗎？為什麼不能？</p></li>
+<li><p>要讓它會認得，需要什麼資料？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>自訂訓練流程總覽（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>用流程圖口吻講清楚 5 步驟：</p>
+<ol type="1">
+<li><p>拍照蒐集（train/val 分開）</p></li>
+<li><p>標註 bbox（makesense.ai）</p></li>
+<li><p>放置 labels（對應 train/val）</p></li>
+<li><p>寫 data.yaml（train/val/nc/names）</p></li>
+<li><p>訓練 → 產生 best.pt → 測試</p></li>
+</ol></li>
+<li><p>強調兩個品質關鍵：</p>
+<ol type="1">
+<li><p>資料多樣性（角度/光線/背景）</p></li>
+<li><p>train/val 分開，避免「看過答案」造成假準確</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作 3：訓練自訂模型（15
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生完成：</p>
+<ol type="1">
+<li><p>確認資料夾結構正確（images/train, images/val, labels/train,
+labels/val）</p></li>
+<li><p>編輯 data.yaml</p></li>
+<li><p>執行訓練指令（epochs、imgsz 依機器調整）</p></li>
+</ol></li>
+<li><p>教師提醒：</p>
+<ol type="1">
+<li><p>CPU 訓練速度慢屬正常；重點是流程跑通</p></li>
+<li><p>看到 runs/detect/trainX/weights/best.pt 代表成功</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>實作 4：測試自訓模型 +
+顯示中文標籤（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生完成：</p>
+<ol type="1">
+<li><p>載入 best.pt</p></li>
+<li><p>用 webcam 或照片測試</p></li>
+<li><p>若需要顯示中文：用 PIL 字型方案（或先用英文 label）</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>任務導向整合：偵測成功後觸發行為（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師示範概念：</p>
+<ol type="1">
+<li><p>偵測到某類別 → 播放聲音 / 自動截圖</p></li>
+<li><p>提醒「不要卡住畫面」：用 threading（概念點到即可）</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小結：資料偏差與誤判（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>引導學生用自己的例子說明：</p></li>
+</ul>
+<ol type="1">
+<li><p>為什麼同一張學生證在不同角度會不認得？</p></li>
+<li><p>背景太亂、光太暗會怎樣？</p></li>
+<li><p>改善策略：增加資料、調 conf、調 img 尺寸、加強標註一致性</p></li>
+</ol></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元十二：硬體實作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td style="text-align: left;"><p><strong>基於 SDG
+7「可負擔的潔淨能源」，進行自適應節能模式智慧夜燈實作。學生透過實際組裝太陽能感應燈電路，理解能源轉換、感測控制與系統整合，並將前面所學「模型思維」延伸到實體系統中。</strong></p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共 <u>2</u> 節， <u>100</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol type="1">
+<li><p>認識太陽能板、充電電池、LED、感測與控制電路在系統中的角色。</p></li>
+<li><p>能說明智慧夜燈在「白天／夜晚」不同情境下的工作流程。</p></li>
+<li><p>能正確完成基本硬體組裝，並進行功能測試與問題排除。</p></li>
+<li><p>能將「條件判斷／自動化控制」概念，對應至實際硬體行為。</p></li>
+<li><p>能連結 SDG 7，說明節能設計在真實生活中的意義。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>引起動機：夜燈為什麼會「自己亮」？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>師展示太陽能感應燈成品或影片</p></li>
+<li><p>提問：</p>
+<ol type="1">
+<li><p>白天為什麼不亮？</p></li>
+<li><p>沒有人「下指令」，燈怎麼知道什麼時候該亮？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>課堂提問、口頭回應</p></td>
+<td style="text-align: left;"><p>連結前面「模型自動決策」概念</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>智慧夜燈怎麼運作？（5 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>說明整體流程：</p>
+<ol type="1">
+<li><p>太陽能板 → 充電</p></li>
+<li><p>光線變暗 → 啟動電路 → LED 發光</p></li>
+</ol></li>
+<li><p>對應概念：</p>
+<ol type="1">
+<li><p>「感測條件」＝輸入</p></li>
+<li><p>「是否發光」＝輸出</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>口頭問答</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>元件認識與材料檢核（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>學生檢查材料包，辨識：</p>
+<ol type="1">
+<li><p>太陽能板</p></li>
+<li><p>LED 燈</p></li>
+<li><p>電池／電池盒</p></li>
+<li><p>電路板（或模組）</p></li>
+</ol></li>
+<li><p>說明每個元件在系統中的角色</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>安全與組裝說明（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組依步驟進行初步組裝</p></li>
+<li><p>教師巡迴指導</p></li>
+</ul></td>
+<td style="text-align: left;"><p>實作觀察</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組完成組裝（20 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組依步驟完成組裝</p></li>
+<li><p>教師巡迴指導</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組開始組裝（30 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>測試情境：</p>
+<ol type="1">
+<li><p>遮住太陽能板 → 是否亮燈</p></li>
+<li><p>照光 → 是否熄燈</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>組裝完成與功能測試（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>測試情境：</p>
+<ol type="1">
+<li><p>遮住太陽能板 → 是否亮燈</p></li>
+<li><p>照光 → 是否熄燈</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>功能測試結果</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>問題排除與修正（10 分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>若未正常運作，引導學生檢查：</p>
+<ol type="1">
+<li><p>接線是否正確</p></li>
+<li><p>元件是否鬆脫</p></li>
+<li><p>極性是否接反</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"
+style="text-align: center;"><p>單元十三：生成式AI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td style="text-align: left;"><p>本單元引導學生理解生成式 AI
+與傳統分類式 AI
+的根本差異，從「模型為何能生成文字與影像」出發，認識生成的困難性、生成式模型的發展脈絡，以及大型語言模型與多模態生成的基本原理，建立對生成式
+AI 能力與限制的正確認知。</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td style="text-align: left;"><p>共<u>4</u>節，<u>200</u> 分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="3" style="text-align: left;"><ol start="6" type="1">
+<li></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第1節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>電腦會聊天，代表它懂你嗎？（5
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示「中文版 ELIZA」對話畫面</p></li>
+<li><p>邀請一位學生現場輸入一句煩惱或問題</p></li>
+<li><p>提問：</p>
+<ol type="1">
+<li><p>這個系統真的「聽懂」你在說什麼嗎？</p></li>
+<li><p>它的回應像不像「理解」？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>ELIZA 的運作原理（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明：</p>
+<ol type="1">
+<li><p>ELIZA 並不是 AI 理解語意</p></li>
+<li><p>而是依據「關鍵字規則」重組句子</p></li>
+</ol></li>
+<li><p>舉例說明：使用者輸入 → 關鍵字比對 → 套用回應範本</p></li>
+<li><p>引導學生比較：人類對話 vs 規則式對話</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>從 ELIZA 到生成式 AI（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師引導思考：</p>
+<ol type="1">
+<li><p>ELIZA 沒有「學習」，只是規則</p></li>
+<li><p>那現代生成式 AI 差別在哪？</p></li>
+</ol></li>
+<li><p>過渡概念：</p>
+<ol type="1">
+<li><p>從「寫死規則」→「從資料中學模式」</p></li>
+<li><p>生成式 AI 的任務不是分類，而是「產生合理的下一步」</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>[課堂實作]Eliza改版（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組任務</p></li>
+<li><p>以五次問答完成下列兩項任務（繳交你與ELIZA
+實際對話之截圖內容）</p>
+<ol type="1">
+<li><p>設計提問內容，設法讓ELIZA 的回覆最接近自然對話。</p></li>
+<li><p>設計提問內容，設法曝露ELIZA 明顯為簡單規則系統的事實。</p></li>
+</ol></li>
+<li><p>下載中文版ELIZA
+的原始碼，以分組作業①的其中一次問答為例，找到程式碼中相對應的生成規則。</p></li>
+<li><p>幫這支程式加入新的規則，讓其回應更具個人風格（繳交客製化後的新版ELIZA
+對話截圖）。</p></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"><p>中文版ELIZA
+網址：https://letranger.github.io/AI/eliza.html</p>
+<p>▪中文版ELIZA 原始碼：https://tinyurl.com/GAI-ELIZA</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>本節小結（5
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師統整：</p>
+<ol type="1">
+<li><p>生成式 AI 不等於理解</p></li>
+<li><p>它是「依據資料，產生看起來合理的結果」</p></li>
+</ol></li>
+<li><p>為下一節鋪路：那麼，電腦怎麼「看懂文字」？</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第2節教學活動</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>引起動機：電腦看到的是文字，還是數字？（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師提問：電腦能直接讀懂「考試很緊張」這句話嗎？</p></li>
+<li><p>引出關鍵問題：文字如何進入模型？</p></li>
+<li><p>教師示範 OpenAI Tokenizer</p></li>
+<li><p>將一句中文或英文句子切成 tokens</p></li>
+<li><p>引導學生觀察：</p>
+<ol type="1">
+<li><p>一個字 ≠ 一個 token</p></li>
+<li><p>模型處理的是「符號序列」</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>詞嵌入的直覺理解（5
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明：</p>
+<ol type="1">
+<li><p>Token 不是直接拿來算</p></li>
+<li><p>會先轉成「向量」</p></li>
+<li><p>利用 Word2Vec 概念說明：</p></li>
+<li><p>意義相近的詞，向量距離也接近</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>[課堂實作]詞嵌入程式體驗（15
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組分工合作方式完成下列任務</p>
+<ol type="1">
+<li><p>閱讀程式碼與註解，理解範例程式的原理。</p></li>
+<li><p>請小組組員自行找出另外的單字組合，輸出這些單字的前五個向量值。</p></li>
+<li><p>將這些單字向量降維，以圖形化的方式呈現單字間的關係，並解釋這些</p></li>
+<li><p>關係。</p></li>
+<li><p>請組員試著找出這些單字間是否存在著類似下方等式的關係。</p></li>
+<li><p>king - man + woman ≈ queen</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"><p><a
+href="https://www.google.com/url?q=https%3A%2F%2Ftinyurl.com%2FGAI-W2V-CODE">https://tinyurl.com/GAI-W2V-CODE</a></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>生成模型的「接龍機率」（5
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明生成式模型的核心機制：</p>
+<ol type="1">
+<li><p>給定前文</p></li>
+<li><p>計算「下一個 token 的機率分佈」</p></li>
+</ol></li>
+<li><p>示意說明：</p>
+<ol type="1">
+<li><p>為什麼模型有時會答對</p></li>
+<li><p>有時卻一本正經地亂講</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>[課堂實作]Transformer文字生成體驗（15
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組分工合作方式完成下列任務</p>
+<ol type="1">
+<li><p>閱讀程式碼與註解，找出程式中設定「要生成第幾個字的備選字機率」</p></li>
+<li><p>所在程式碼。</p></li>
+<li><p>請小組組員自行設計一個要翻譯的中文句子。</p></li>
+<li><p>逐一畫出生成所有字的備選字機率分佈圖，並分析如果選「可能性次高」的字是否合適。</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td
+style="text-align: left;"><p>https://tinyurl.com/GAI-TRPB-CODE</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第3節教學活動</p></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>同一張照片，為何能有不同畫風？（5
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示同一張圖片的多種生成版本（寫實／卡通／油畫風）</p></li>
+<li><p>提問：</p></li>
+</ul>
+<ol type="1">
+<li><p>這些圖片是「修圖」出來的，還是「重新生成」的？</p></li>
+<li><p>模型到底改了哪一部分？</p></li>
+</ol></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>影像生成的關鍵概念：潛在空間（10
+分鐘）</p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明：</p></li>
+</ul>
+<ul>
+<li><p>影像不直接在「像素空間」處理</p></li>
+<li><p>而是先被壓縮到「潛在空間」</p></li>
+</ul>
+<ul>
+<li><p>引導學生理解：</p></li>
+</ul>
+<ul>
+<li><p>潛在空間不是一張圖</p></li>
+<li><p>而是一組「特徵座標」</p></li>
+</ul>
+<ul>
+<li><p>連結前一節文字嵌入概念：</p></li>
+</ul>
+<ul>
+<li><p>詞向量是文字的潛在表示</p></li>
+<li><p>潛在空間是影像的「向量語言」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>VAE
+的直覺理解：生成不是複製，而是「抽樣」（15 分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明：</p>
+<ol type="1">
+<li><p>傳統 Autoencoder：只能重建</p></li>
+<li><p>VAE：學的是「分佈」</p></li>
+</ol></li>
+<li><p>使用你教材中的經典例子引導：</p>
+<ol type="1">
+<li><p>貓耳朵長度、尾巴長度不是固定值</p></li>
+<li><p>而是一個機率範圍</p></li>
+</ol></li>
+<li><p>強調一個核心觀念：VAE 生成的多樣性，來自「隨機抽樣」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>[課堂實作]風格轉換：VAE +
+Diffusion（20 分節）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組任務說明：</p>
+<ol type="1">
+<li><p>開啟指定的 Colab 程式</p></li>
+<li><p>上傳一張「內容圖」與一張「風格圖」</p></li>
+<li><p>實際觀察生成結果</p></li>
+</ol></li>
+<li><p>引導學生思考：</p>
+<ol type="1">
+<li><p>哪些元素來自內容圖？</p></li>
+<li><p>哪些元素來自風格圖？</p></li>
+</ol></li>
+<li><p>教師補充說明：</p>
+<ol type="1">
+<li><p>VAE 負責「表示與混合」</p></li>
+<li><p>Diffusion 負責「細節與去雜訊」</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p>第4節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>引起動機：這張臉是真的嗎？（5
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師展示「This Person Does Not Exist」或 GAN 生成人臉</p></li>
+<li><p>提問：</p>
+<ol type="1">
+<li><p>為什麼我們會被騙？</p></li>
+<li><p>模型怎麼知道「像真的」是什麼？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td
+style="text-align: left;"><p>https://thispersondoesnotexist.com/</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>GAN 的核心概念：對抗學習（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師以角色比喻說明：</p>
+<ol type="1">
+<li><p>生成器：負責造假</p></li>
+<li><p>鑑別器：負責抓假</p></li>
+</ol></li>
+<li><p>強調 GAN 與前面模型的本質差異：</p>
+<ol type="1">
+<li><p>沒有「正確答案」</p></li>
+<li><p>只有「能不能騙過對方」</p></li>
+</ol></li>
+<li><p>引導學生理解：GAN 學的是「真實資料的邊界」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>[課堂實作]卡通風格轉換：GAN（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組任務：</p>
+<ol type="1">
+<li><p>上傳不同類型照片（人物／動物／建築）</p></li>
+<li><p>觀察哪些影像效果最好、哪些失真嚴重</p></li>
+</ol></li>
+<li><p>引導討論：</p>
+<ol type="1">
+<li><p>GAN 對哪些題材特別強？</p></li>
+<li><p>為什麼某些圖片會「崩壞」？</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>Stable Diffusion（10
+分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>教師說明 Stable Diffusion 三大核心：</p>
+<ol type="1">
+<li><p>VAE：影像壓縮與重建</p></li>
+<li><p>Diffusion：逐步去雜訊</p></li>
+<li><p>Text Encoder（CLIP）：文字與影像對齊</p></li>
+</ol></li>
+<li><p>強調一個關鍵觀念：對模型來說，「文字與圖片都是向量」</p></li>
+</ul></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p><strong>[課堂實作]</strong>
+<strong>[Stable Diffusion ]多模態問答（10 分鐘）</strong></p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組任務：</p>
+<ol type="1">
+<li><p>閱讀程式碼與註解，研究如何上傳影像並設定查詢問題。</p></li>
+<li><p>每位組員選定一張照片、設定對照片內容的提問，執行程式生成多模態問答結果，評估問答結果的正確性。</p></li>
+<li><p>滙整組員的問題、答案（生成影像）以及答案的正確性，上傳至Padlet。</p></li>
+</ol></li>
+</ul></td>
+<td style="text-align: left;"><p>作業完成度</p></td>
+<td
+style="text-align: left;"><p>https://colab.research.google.com/drive/1rXZptGVwYcwguaVJdqUbuNW05ageG0aW?usp=classroom_web</p></td>
+</tr>
+</tbody>
+</table>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 62%" />
+<col style="width: 11%" />
+<col style="width: 1%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="5"
+style="text-align: center;"><p>單元十四：專題實作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>活動簡述</p></td>
+<td style="text-align: left;"><p>分組完成AI相關專題成品</p></td>
+<td style="text-align: left;"><p>時間</p></td>
+<td colspan="2" style="text-align: left;"><p>共 <u>8</u> 節， <u>400</u>
+分鐘</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>學習目標</p></td>
+<td colspan="4" style="text-align: left;"><ol type="1">
+<li><p>小組分工合作，以課堂所學之AI相關知識規劃、設計專題。</p></li>
+<li><p>展示小組完成「應用AI解決問題之專題作品」。</p></li>
+<li><p>小組能透過合作共創平台Padlet、Google
+Colab相互溝通意見、專題實作。</p></li>
+</ol></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>教學活動(名稱)</p></td>
+<td style="text-align: center;"><p>活動內容(含時間分配)</p></td>
+<td colspan="2" style="text-align: center;"><p>評量方式</p></td>
+<td style="text-align: center;"><p>備註</p></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第1～2節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組專題實作#1</p></td>
+<td style="text-align: left;"><ul>
+<li><p>決定主題、規劃實作</p></li>
+<li><p>小組成員於合作共創平台Padlet相互溝通討論意見，於Google
+Colab平台共同協作專題</p></li>
+</ul></td>
+<td colspan="2" style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第3～4節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組專題實作#2</p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組成員於合作共創平台Padlet相互溝通討論意見，於Google
+Colab平台共同協作專題</p></li>
+<li><p>教師提供諮詢服務</p></li>
+</ul></td>
+<td colspan="2" style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第5～6節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組專題實作#3</p></td>
+<td style="text-align: left;"><ul>
+<li><p>小組成員於合作共創平台Padlet相互溝通討論意見，於Google
+Colab平台共同協作專題</p></li>
+<li><p>教師提供諮詢服務</p></li>
+</ul></td>
+<td colspan="2" style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: center;"><p>第7～8節教學活動</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>小組專題實作#4</p></td>
+<td style="text-align: left;"><p>小組報告</p></td>
+<td colspan="2" style="text-align: left;"><p>專案評量規準</p></td>
+<td style="text-align: left;"><p>提供線上直播並錄影</p></td>
+</tr>
+</tbody>
+</table>
+<h2>六、教學注意事項及參考資料</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 94%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p>作業平台</p></th>
+<th><p><a
+href="https://classroom.google.com">https://classroom.google.com</a></p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><p>期末專題繳交平台</p></td>
+<td><p><a
+href="https://padlet.com/letranger1/113b-ai-8c95cx93ku7klms9">https://padlet.com/letranger1/113b-ai-8c95cx93ku7klms9</a></p>
+</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><p><strong>專題互評系統</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>七、教材</h2>
+<ol>
+<li><p>AI (<a
+href="https://letranger.github.io/AI/20221023101139-人工智慧.html">https://letranger.github.io/AI/20221023101139-人工智慧.html</a>
+)</p></li>
+</ol>
+
+<ol start="2">
+<li><p>機器學習 (<a
+href="https://letranger.github.io/AI/20221023101139-人工智慧.html">https://letranger.github.io/AI/
+20221023101456-機器學習.html</a> )</p></li>
+</ol>
+
+<ol start="3">
+<li><p><strong>監督式學習</strong> (<a
+href="https://letranger.github.io/AI/20221023101139-人工智慧.html">https://letranger.github.io/AI/
+20221023101626-監督式學習.html</a> )</p></li>
+</ol>
+
+<ol start="4">
+<li><p>迴歸 (<a
+href="https://letranger.github.io/AI/20221023154410-regression.html">https://letranger.github.io/AI/20221023154410-regression.html</a>)</p></li>
+</ol>
+
+<ol start="5">
+<li><p>分類 (<a
+href="https://letranger.github.io/AI/20231204210821-分類.html">https://letranger.github.io/AI/20231204210821-分類.html</a>
+)</p></li>
+</ol>
+
+<ol start="6">
+<li><p>非監督式學習 (<a
+href="https://letranger.github.io/AI/20240117081647-非監督式學習.html">https://letranger.github.io/AI/20240117081647-非監督式學習.html</a>
+)</p></li>
+</ol>
+
+<ol start="7">
+<li><p>感知器 (<a
+href="https://letranger.github.io/AI/20221023103538-感知器.html">https://letranger.github.io/AI/20221023103538-感知器.html</a>
+)</p></li>
+</ol>
+
+<ol start="8">
+<li><p>啟動函數 (<a
+href="https://letranger.github.io/AI/20240215153606-activationfunction.html">https://letranger.github.io/AI/20240215153606-activationfunction.html</a>
+)</p></li>
+</ol>
+
+<ol start="9">
+<li><p>神經網路 (<a
+href="https://letranger.github.io/AI/20221025104603-神經網路.html">https://letranger.github.io/AI/20221025104603-神經網路.html</a>
+)</p></li>
+</ol>
+
+<ol start="10">
+<li><p>深度學習 (<a
+href="https://letranger.github.io/AI/20221023101228-深度學習.html">https://letranger.github.io/AI/20221023101228-深度學習.html</a>
+)</p></li>
+</ol>
+
+<ol start="11">
+<li><p>CNN (<a
+href="https://letranger.github.io/AI/20221023101414-卷積神經網路.html">https://letranger.github.io/AI/20221023101414-卷積神經網路.html</a>
+)</p></li>
+</ol>
+
+<ol start="12">
+<li><p>RNN (<a
+href="https://letranger.github.io/AI/20230108135329-循環神經網路.html">https://letranger.github.io/AI/20230108135329-循環神經網路.html</a>
+)</p></li>
+</ol>
+
+<ol start="13">
+<li><p>YOLO (<a
+href="https://letranger.github.io/AI/20250418134623-yolo.html">https://letranger.github.io/AI/20250418134623-yolo.html</a>
+)</p></li>
+</ol>
+
+
+</div>
+<div id="postamble" class="status">
+<p class="author">作者: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
+</div>
+</body>
+</html>
